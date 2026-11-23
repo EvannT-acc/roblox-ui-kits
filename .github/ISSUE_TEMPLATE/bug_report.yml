@@ -24,6 +24,7 @@ body:
         - UI Pack
         - Limited Store
         - Steal Egg Kit
+        - Christmas UI Kit
         - Showcase place
     validations:
       required: true
