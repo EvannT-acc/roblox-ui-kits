@@ -7,7 +7,7 @@ Drop a model into Studio, press Play, and every kit works out of the box.
 
 [![Roblox Studio](https://img.shields.io/badge/Roblox%20Studio-ready-00A2FF?logo=robloxstudio&logoColor=white)](https://create.roblox.com/docs/studio)
 [![Luau](https://img.shields.io/badge/Luau-scripts-2C2D72?logo=lua&logoColor=white)](https://luau.org)
-[![Kits](https://img.shields.io/badge/kits-12-brightgreen)](#overview)
+[![Kits](https://img.shields.io/badge/kits-13-brightgreen)](#overview)
 [![License: Unlicense](https://img.shields.io/github/license/EvannT-acc/roblox-ui-kits)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/EvannT-acc/roblox-ui-kits)](https://github.com/EvannT-acc/roblox-ui-kits/releases)
 [![Discussions](https://img.shields.io/github/discussions/EvannT-acc/roblox-ui-kits)](https://github.com/EvannT-acc/roblox-ui-kits/discussions)
@@ -37,13 +37,14 @@ Each kit ships as a single `.rbxm` model in [`kits/`](kits). Every kit has its o
 | [UI Pack](#ui-pack) | [`ui-pack.rbxm`](kits/ui-pack.rbxm) | Complete simulator UI: HUD, store, index, inventory, wheel, rebirth, trading |
 | [Limited Store](#limited-store) | [`limited-store.rbxm`](kits/limited-store.rbxm) | Seasonal limited store with stock counters, card flight and a full card reveal |
 | [Steal Egg Kit](#steal-egg-kit) | [`steal-egg-kit.rbxm`](kits/steal-egg-kit.rbxm) | Egg and pet game UI: Robux shop, trail shop, pet index, fuse machine, sell pets, free gift and a money leaderboard |
+| [Christmas UI Kit](#christmas-ui-kit) | [`christmas-kit.rbxm`](kits/christmas-kit.rbxm) | Christmas HUD with playtime chests, a shelf shop, a backpack, sale packs, an advent calendar and hidden presents |
 
 ## Getting Started
 
 ### Requirements
 
 - Roblox Studio
-- For kits that save data (HUD Kit, Skill Tree, Admin Panel, Nametag Kit, Top Donators, UI Pack, Steal Egg Kit): a **published** game with **Game Settings > Security > Enable Studio Access to API Services** turned on
+- For kits that save data (HUD Kit, Skill Tree, Admin Panel, Nametag Kit, Top Donators, UI Pack, Steal Egg Kit, Christmas UI Kit): a **published** game with **Game Settings > Security > Enable Studio Access to API Services** turned on
 
 ### Download the files
 
@@ -394,6 +395,41 @@ Delete what is left of the model (its README script), then press Play. Move `Ste
 | Leaderboard stat and refresh rate | `STAT_NAMES` and `REFRESH` in `MoneyLeaderboard` |
 
 The equipped trail sets the player attributes `TrailEquipped` and `TrailMultiplier`, so your own speed code can read them. Sell Pets shows sample pets until your game has a `ReplicatedStorage.EggPetConfig` module, and the Fuse Machine has a marked spot in `GameUIController` (`give the pet here`) to connect your pet system.
+
+### Christmas UI Kit
+
+A Christmas HUD with six animated buttons (Home, Shop, Inventory, Sale, Advent, Search), coin and gem counters, boost icons and falling snow. Playtime rewards fill a bar with three gift chests, the shelf shop sells fifteen items with sale badges, the Sale window opens gift packs with a reveal, and the advent calendar gives twelve daily gifts from 1 December. The Search button leads the player to presents hidden around the map.
+
+![Christmas UI Kit](docs/images/christmas-hud.jpg)
+
+| | |
+| --- | --- |
+| ![Christmas shop](docs/images/christmas-shop.jpg) | ![Advent calendar](docs/images/christmas-advent.jpg) |
+
+**Install:** the `Christmas UI Kit` model contains five numbered models. Drag each one into the service it is named after, then **Ungroup** it.
+
+| Model | Destination | Contents |
+| --- | --- | --- |
+| `1 - Ungroup in ReplicatedStorage` | `ReplicatedStorage` | `FrostbiteKit` |
+| `2 - Ungroup in ServerScriptService` | `ServerScriptService` | `FrostbiteServer`, `ShelfShopServer` |
+| `3 - Ungroup in StarterGui` | `StarterGui` | `ShelfShop`, `HudLayout`, `Backpack`, `Advent` |
+| `4 - Ungroup in StarterPlayerScripts` | `StarterPlayer > StarterPlayerScripts` | `FrostbiteClient` |
+| `5 - Ungroup in ServerStorage` | `ServerStorage` | `HolidayBits` (the hidden presents) |
+
+Keep the names as they are, then press Play.
+
+**Customize:**
+
+| What | Where |
+| --- | --- |
+| Buttons, prices, rewards, sounds, dates and font | `ReplicatedStorage > FrostbiteKit > Config` |
+| HUD layout | `StarterGui > HudLayout` (move and resize it in Studio, the real HUD copies it) |
+| Shop items | Attributes `ItemName`, `Price` and `Sale` on each card in `StarterGui > ShelfShop` |
+| Robux packs | `ProductId` in `Config.Offers` (0 = free demo in Studio only) |
+| Hidden presents area | `Search.Center`, `MinRadius` and `MaxRadius` in the HUD settings of `Config` |
+| Advent start day | `Config.Calendar.Start` (`TestDay` sets the day shown in Studio) |
+
+Coins and gems are leaderstats and are not saved, so plug in your own DataStore. Advent days are saved.
 
 ## Repository Structure
 
