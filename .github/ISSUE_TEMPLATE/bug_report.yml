@@ -25,6 +25,7 @@ body:
         - Limited Store
         - Steal Egg Kit
         - Christmas UI Kit
+        - Sakura Clash
         - Showcase place
     validations:
       required: true

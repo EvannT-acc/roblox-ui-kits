@@ -7,7 +7,7 @@ Drop a model into Studio, press Play, and every kit works out of the box.
 
 [![Roblox Studio](https://img.shields.io/badge/Roblox%20Studio-ready-00A2FF?logo=robloxstudio&logoColor=white)](https://create.roblox.com/docs/studio)
 [![Luau](https://img.shields.io/badge/Luau-scripts-2C2D72?logo=lua&logoColor=white)](https://luau.org)
-[![Kits](https://img.shields.io/badge/kits-13-brightgreen)](#overview)
+[![Kits](https://img.shields.io/badge/kits-14-brightgreen)](#overview)
 [![License: Unlicense](https://img.shields.io/github/license/EvannT-acc/roblox-ui-kits)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/EvannT-acc/roblox-ui-kits)](https://github.com/EvannT-acc/roblox-ui-kits/releases)
 [![Discussions](https://img.shields.io/github/discussions/EvannT-acc/roblox-ui-kits)](https://github.com/EvannT-acc/roblox-ui-kits/discussions)
@@ -38,13 +38,14 @@ Each kit ships as a single `.rbxm` model in [`kits/`](kits). Every kit has its o
 | [Limited Store](#limited-store) | [`limited-store.rbxm`](kits/limited-store.rbxm) | Seasonal limited store with stock counters, card flight and a full card reveal |
 | [Steal Egg Kit](#steal-egg-kit) | [`steal-egg-kit.rbxm`](kits/steal-egg-kit.rbxm) | Egg and pet game UI: Robux shop, trail shop, pet index, fuse machine, sell pets, free gift and a money leaderboard |
 | [Christmas UI Kit](#christmas-ui-kit) | [`christmas-kit.rbxm`](kits/christmas-kit.rbxm) | Christmas HUD with playtime chests, a shelf shop, a backpack, sale packs, an advent calendar and hidden presents |
+| [Sakura Clash](#sakura-clash) | [`sakura-clash.rbxm`](kits/sakura-clash.rbxm) | Anime lobby with a 3D hero scene and twelve menus: units, summon, season pass, shop, quests and more |
 
 ## Getting Started
 
 ### Requirements
 
 - Roblox Studio
-- For kits that save data (HUD Kit, Skill Tree, Admin Panel, Nametag Kit, Top Donators, UI Pack, Steal Egg Kit, Christmas UI Kit): a **published** game with **Game Settings > Security > Enable Studio Access to API Services** turned on
+- For kits that save data (HUD Kit, Skill Tree, Admin Panel, Nametag Kit, Top Donators, UI Pack, Steal Egg Kit, Christmas UI Kit, Sakura Clash): a **published** game with **Game Settings > Security > Enable Studio Access to API Services** turned on
 
 ### Download the files
 
@@ -430,6 +431,31 @@ Keep the names as they are, then press Play.
 | Advent start day | `Config.Calendar.Start` (`TestDay` sets the day shown in Studio) |
 
 Coins and gems are leaderstats and are not saved, so plug in your own DataStore. Advent days are saved.
+
+### Sakura Clash
+
+An anime battle game interface. The lobby shows three heroes in a sakura temple scene, with the season banner, map and mode pickers and a ranked card. Twelve menus open from the lobby: units, summon banners with pity, season pass, shop with daily deals and gem packs, quests and achievements, inventory, loadout, emotes, friends, mail and settings. Player data is saved.
+
+![Sakura Clash lobby](docs/images/sakura-lobby.jpg)
+
+| | |
+| --- | --- |
+| ![Sakura Clash summon](docs/images/sakura-summon.jpg) | ![Sakura Clash units](docs/images/sakura-units.jpg) |
+
+**Install:** move the contents of the four numbered folders into the services they name.
+
+| Folder | Destination | Contents |
+| --- | --- | --- |
+| `1 - Put everything in StarterGui` | `StarterGui` | The twelve menus, from `HomeScreen` to `UnitsUI` |
+| `2 - Put everything in ReplicatedStorage` | `ReplicatedStorage` | The data modules (`InventoryData`, `ShopData`, `SummonData`, `UnitData` and more) and `LoadoutHero` |
+| `3 - Put everything in ServerScriptService` | `ServerScriptService` | Saving, purchases, claims, summons and gifts |
+| `4 - Put everything in Workspace` | `Workspace` | `HomeLobby`, the lobby scene and its camera spot |
+
+Do not rename anything: the scripts find each other by name.
+
+**Customize:** every list lives in a data module in `ReplicatedStorage`: `InventoryData`, `LoadoutData`, `EmoteData`, `MailData`, `ShopData`, `QuestData`, `SummonData` and `UnitData`. Gem packs use the `productId` fields in `ShopData` and are free test purchases in Studio until you set them.
+
+The lobby shows when the game starts. Untick `HomeScreen.Enabled` to hide it and give the camera back, and tick it again to show the lobby.
 
 ## Repository Structure
 
