@@ -7,7 +7,7 @@ Drop a model into Studio, press Play, and every kit works out of the box.
 
 [![Roblox Studio](https://img.shields.io/badge/Roblox%20Studio-ready-00A2FF?logo=robloxstudio&logoColor=white)](https://create.roblox.com/docs/studio)
 [![Luau](https://img.shields.io/badge/Luau-scripts-2C2D72?logo=lua&logoColor=white)](https://luau.org)
-[![Kits](https://img.shields.io/badge/kits-14-brightgreen)](#overview)
+[![Kits](https://img.shields.io/badge/kits-15-brightgreen)](#overview)
 [![License: Unlicense](https://img.shields.io/github/license/EvannT-acc/roblox-ui-kits)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/EvannT-acc/roblox-ui-kits)](https://github.com/EvannT-acc/roblox-ui-kits/releases)
 [![Discussions](https://img.shields.io/github/discussions/EvannT-acc/roblox-ui-kits)](https://github.com/EvannT-acc/roblox-ui-kits/discussions)
@@ -39,13 +39,14 @@ Each kit ships as a single `.rbxm` model in [`kits/`](kits). Every kit has its o
 | [Steal Egg Kit](#steal-egg-kit) | [`steal-egg-kit.rbxm`](kits/steal-egg-kit.rbxm) | Egg and pet game UI: Robux shop, trail shop, pet index, fuse machine, sell pets, free gift and a money leaderboard |
 | [Christmas UI Kit](#christmas-ui-kit) | [`christmas-kit.rbxm`](kits/christmas-kit.rbxm) | Christmas HUD with playtime chests, a shelf shop, a backpack, sale packs, an advent calendar and hidden presents |
 | [Sakura Clash](#sakura-clash) | [`sakura-clash.rbxm`](kits/sakura-clash.rbxm) | Anime lobby with a 3D hero scene and twelve menus: units, summon, season pass, shop, quests and more |
+| [Street Sumo](#street-sumo) | [`street-sumo.rbxm`](kits/street-sumo.rbxm) | Street poster style HUD with nine menus, side drawers, a custom hotbar and live donation boards |
 
 ## Getting Started
 
 ### Requirements
 
 - Roblox Studio
-- For kits that save data (HUD Kit, Skill Tree, Admin Panel, Nametag Kit, Top Donators, UI Pack, Steal Egg Kit, Christmas UI Kit, Sakura Clash): a **published** game with **Game Settings > Security > Enable Studio Access to API Services** turned on
+- For kits that save data (HUD Kit, Skill Tree, Admin Panel, Nametag Kit, Top Donators, UI Pack, Steal Egg Kit, Christmas UI Kit, Sakura Clash, Street Sumo): a **published** game with **Game Settings > Security > Enable Studio Access to API Services** turned on
 
 ### Download the files
 
@@ -456,6 +457,29 @@ Do not rename anything: the scripts find each other by name.
 **Customize:** every list lives in a data module in `ReplicatedStorage`: `InventoryData`, `LoadoutData`, `EmoteData`, `MailData`, `ShopData`, `QuestData`, `SummonData` and `UnitData`. Gem packs use the `productId` fields in `ShopData` and are free test purchases in Studio until you set them.
 
 The lobby shows when the game starts. Untick `HomeScreen.Enabled` to hide it and give the camera back, and tick it again to show the lobby.
+
+### Street Sumo
+
+A full game interface in a Japanese street poster style, with gaffer tape, torn paper, stickers and fire paint. The HUD has Shop, Index and Rebirth buttons, a Slow Mode toggle, Trade, Daily, Codes and Titles tabs, Pack, Units and Inventory cards, a custom hotbar and a night timer. Nine menus and two side drawers sit behind it, and a torii gate with a TOP DONATOR statue and two roll-up banners shows the top donors across every server. Profiles and donations are saved.
+
+| | |
+| --- | --- |
+| ![Street Sumo](docs/images/street-sumo-hud.jpg) | ![Street Sumo rebirth](docs/images/street-sumo-rebirth.jpg) |
+
+**Install:** drag the items inside each numbered folder into the service with the same name. Drag the items, not the folders.
+
+| Folder | Destination | Contents |
+| --- | --- | --- |
+| `1 StarterGui` | `StarterGui` | `StreetSumoHUD`, `StreetSumoMenus` |
+| `2 ReplicatedStorage` | `ReplicatedStorage` | `StreetSumoConfig` |
+| `3 ServerScriptService` | `ServerScriptService` | `StreetSumoServer` |
+| `4 StarterPlayerScripts` | `StarterPlayer > StarterPlayerScripts` | `SumoBoardsController` |
+| `5 Workspace (donation boards)` | `Workspace` | `DonationBoards` |
+| `6 StarterPack (demo tools)` | `StarterPack` | `Bat`, `Trap` (optional) |
+
+**Customize:** everything lives in `ReplicatedStorage > StreetSumoConfig`: daily rewards, units and rarities, rebirth costs, codes, titles, shop items, pack timers and slot prices. Put your product and pass IDs on each shop item and on each tier in `Donation.Tiers`. `StartProfile` sets what a new player starts with (the demo values are high on purpose).
+
+Other scripts can open a menu with `PlayerGui.StreetSumoMenus.Open:Fire("Shop", "Passes")`, and every HUD button fires the `StreetSumoHUD.Action` event with its name.
 
 ## Repository Structure
 

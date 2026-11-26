@@ -26,6 +26,7 @@ body:
         - Steal Egg Kit
         - Christmas UI Kit
         - Sakura Clash
+        - Street Sumo
         - Showcase place
     validations:
       required: true
