@@ -1,8 +1,10 @@
 -- Showcase switcher for screenshots: shows one UI kit at a time.
--- 1 HUD | 2 Shop/Index | 3 Roll | 4 Skill Tree | 5 Admin | 6 Roles/Nametags | 7 Square Shine | 8 Top Donators | 9 UI Pack | M Limited Store | P Steal Egg | 0 everything
+-- 1 HUD | 2 Shop/Index | 3 Roll | 4 Skill Tree | 5 Admin | 6 Roles/Nametags | 7 Square Shine | 8 Top Donators | 9 UI Pack | M Limited Store | P Steal Egg
+-- C Christmas | J Sakura Clash | U Street Sumo | 0 everything
 -- L shows / hides the Roblox player list. The main menu is shown alone first; press PLAY to get to the kits.
 local Players = game:GetService("Players")
 local StarterGui = game:GetService("StarterGui")
+local Lighting = game:GetService("Lighting")
 local UserInputService = game:GetService("UserInputService")
 local TweenService = game:GetService("TweenService")
 
@@ -28,8 +30,30 @@ local MODES = {
 		standAt = Vector3.new(-178, 3, -21),
 		lookAt = Vector3.new(-145, 3, -21),
 	},
+	-- the Christmas kit: its HUD (built at runtime as FrostbiteKit), shelf shop, backpack and advent calendar
+	[Enum.KeyCode.C] = {
+		name = "Christmas UI Kit (find the presents around the map)",
+		guis = { "FrostbiteKit", "ShelfShop", "Backpack", "Advent" },
+		effects = { "FrostbiteBlur", "FrostbiteTint" },
+	},
+	-- Sakura Clash: turning HomeScreen on shows its lobby scene (it takes the camera until you leave the mode)
+	[Enum.KeyCode.J] = {
+		name = "Sakura Clash UI Kit",
+		guis = { "HomeScreen", "SeasonPass", "SettingsUI", "InventoryUI", "LoadoutUI", "EmoteUI", "FriendsUI", "MailUI", "ShopUI", "QuestsUI", "SummonUI", "UnitsUI" },
+		effects = { "MenuBlur" },
+	},
+	-- Street Sumo: its HUD and menus, and walks you to its donation boards
+	[Enum.KeyCode.U] = {
+		name = "Street Sumo UI Kit",
+		guis = { "StreetSumoHUD", "StreetSumoMenus" },
+		standAt = Vector3.new(118, 3, -18),
+		lookAt = Vector3.new(150, 3, -18),
+	},
 	[Enum.KeyCode.Zero] = { name = "Everything", guis = "all" },
 }
+
+-- left out of "everything": the Sakura lobby would take the camera away from the other kits
+local NOT_IN_ALL = { HomeScreen = true }
 
 -- the kits' own open keys jump straight to their kit, so K / F2 / H always show something
 local OPEN_KEYS = {
@@ -45,11 +69,16 @@ for _, n in MODES[Enum.KeyCode.P].guis do
 end
 
 local KIT_GUIS = {}
+-- Lighting effects that belong to one kit (background blur, frost tint): only on in that kit's mode
+local EFFECT_MODE = {}
 for _, mode in MODES do
 	if type(mode.guis) == "table" then
 		for _, n in mode.guis do
 			KIT_GUIS[n] = true
 		end
+	end
+	for _, n in mode.effects or {} do
+		EFFECT_MODE[n] = mode
 	end
 end
 
@@ -66,7 +95,7 @@ local function apply()
 	if not inMenu then
 		if current.guis == "all" then
 			for n in KIT_GUIS do
-				visible[n] = true
+				visible[n] = not NOT_IN_ALL[n]
 			end
 		else
 			for _, n in current.guis do
@@ -79,6 +108,27 @@ local function apply()
 			gui.Enabled = visible[gui.Name] == true
 		end
 	end
+	-- a kit's blur and tint only count in its own mode, so a menu left open never shows over another kit
+	for name, mode in EFFECT_MODE do
+		local effect = Lighting:FindFirstChild(name)
+		local wanted = not inMenu and current == mode
+		if effect and effect.Enabled ~= wanted then
+			effect.Enabled = wanted
+		end
+	end
+end
+-- other scripts (a graphics setting, for example) may switch these effects back on: keep them in line
+local function watchEffect(effect)
+	if EFFECT_MODE[effect.Name] then
+		effect:GetPropertyChangedSignal("Enabled"):Connect(function()
+			task.defer(apply)
+		end)
+		task.defer(apply)
+	end
+end
+Lighting.ChildAdded:Connect(watchEffect)
+for _, child in Lighting:GetChildren() do
+	watchEffect(child)
 end
 
 -- small mode hint that fades out so it never ends up in a screenshot
@@ -122,7 +172,7 @@ local function watchMenu(menu)
 		inMenu = menu.Enabled
 		apply()
 		if wasInMenu and not inMenu then
-			showHint(`Keys 1-9, M and P switch kit  |  K / F2 / H open panels  |  0 = everything`)
+			showHint(`Keys 1-9, M, P, C, J and U switch kit  |  K / F2 / H open panels  |  0 = everything`)
 		end
 	end
 	menu:GetPropertyChangedSignal("Enabled"):Connect(update)

@@ -108,6 +108,9 @@ Kits that save player data need DataStores in Studio:
 | `9` | UI Pack (walk onto a pad) |
 | `M` | Limited Store (click the cart button on the left) |
 | `P` | Steal Egg Kit (walk onto a pad) |
+| `C` | Christmas UI Kit (press Search to find the presents) |
+| `J` | Sakura Clash (lobby and menus) |
+| `U` | Street Sumo (walk up to the donation boards) |
 | `0` | Everything at once |
 | `L` | Toggle the Roblox player list |
 
