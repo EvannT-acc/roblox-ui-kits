@@ -6,7 +6,7 @@ These kits are meant to work for every player of your game, on every device Robl
 
 - **Screen sizes:** windows and HUDs scale with the screen through `UIScale` and the viewport size, and most labels use scaled text, so the kits stay readable from small phones to large monitors.
 - **Touch:** buttons, windows and panels respond to taps. The Skill Tree supports drag to pan and pinch to zoom.
-- **Keyboard and mouse:** every panel that opens with a key has a configurable keybind: Skill Tree `K` and Admin Panel `F2` through attributes, Roles panel `H` through `OpenKey` in `TagConfig`.
+- **Keyboard and mouse:** every panel that opens with a key has a configurable keybind: Skill Tree `K` and Admin Panel `F2` through attributes, Roles panel `H` through `OpenKey` in `TagConfig`. Street Sumo uses the number keys for its hotbar, and Sakura Clash menus close with `Esc`.
 - **Gamepad:** the animated buttons and the styled proximity prompts react to gamepad buttons.
 - **Sound:** the HUD Kit settings window has separate Music and SFX volume controls. Every sound ID can be changed or set to silent in the kits' config modules.
 - **Text:** all visible text lives in config modules or labels, so it can be changed, enlarged or translated without touching the scripts.
