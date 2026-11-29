@@ -8,7 +8,7 @@ Drop a model into Studio, press Play, and every kit works out of the box.
 [![Roblox Studio](https://img.shields.io/badge/Roblox%20Studio-ready-00A2FF?logo=robloxstudio&logoColor=white)](https://create.roblox.com/docs/studio)
 [![Luau](https://img.shields.io/badge/Luau-scripts-2C2D72?logo=lua&logoColor=white)](https://luau.org)
 [![Kits](https://img.shields.io/badge/kits-15-brightgreen)](#overview)
-[![License: Unlicense](https://img.shields.io/github/license/EvannT-acc/roblox-ui-kits)](LICENSE)
+[![License: MIT](https://img.shields.io/github/license/EvannT-acc/roblox-ui-kits)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/EvannT-acc/roblox-ui-kits)](https://github.com/EvannT-acc/roblox-ui-kits/releases)
 [![Discussions](https://img.shields.io/github/discussions/EvannT-acc/roblox-ui-kits)](https://github.com/EvannT-acc/roblox-ui-kits/discussions)
 [![Last commit](https://img.shields.io/github/last-commit/EvannT-acc/roblox-ui-kits)](https://github.com/EvannT-acc/roblox-ui-kits/commits/main)
@@ -493,7 +493,7 @@ Other scripts can open a menu with `PlayerGui.StreetSumoMenus.Open:Fire("Shop", 
 | `showcase/showcase-switcher.client.luau` | Key switcher used in the showcase place |
 | `docs/images/` | Screenshots used in this README |
 | `.github/` | Issue templates, contributing guide, code of conduct, security and accessibility notes |
-| `LICENSE` | The Unlicense (public domain) |
+| `LICENSE` | MIT License |
 
 ## Monetization Notes
 
@@ -519,7 +519,7 @@ Everyone taking part is expected to follow the [Code of Conduct](.github/CODE_OF
 
 Every kit is free to use in any game, including commercial projects. Change, extend or restyle anything you like.
 
-The code and assets in this repository are released into the public domain under [The Unlicense](LICENSE). No credit is required. The third-party assets listed below keep their own licenses and terms.
+The code and assets in this repository are released under the [MIT License](LICENSE). The third-party assets listed below keep their own licenses and terms.
 
 ## Third-Party Assets
 
