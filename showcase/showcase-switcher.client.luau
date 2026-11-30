@@ -210,6 +210,16 @@ local function showHint(text, seconds)
 	end)
 end
 
+-- the stage backdrop names the kit being shown
+local backdrop = stage:WaitForChild("Backdrop"):FindFirstChildOfClass("SurfaceGui")
+local function updateBackdrop(mode)
+	local frame = backdrop and backdrop:FindFirstChild("Frame")
+	if frame then
+		frame.KitName.Text = mode.title
+		frame.KitHint.Text = mode.hint
+	end
+end
+
 local function moveTo(cf)
 	local character = player.Character
 	if not character then
@@ -239,6 +249,9 @@ local function setMode(mode, travel)
 	end
 	current = mode
 	apply()
+	if mode.place == "stage" then
+		updateBackdrop(mode)
+	end
 	if travel then
 		local cf = placeFor(mode)
 		if cf then
