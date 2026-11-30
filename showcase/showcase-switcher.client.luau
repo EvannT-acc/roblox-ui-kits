@@ -1,55 +1,99 @@
--- Showcase switcher for screenshots: shows one UI kit at a time.
--- 1 HUD | 2 Shop/Index | 3 Roll | 4 Skill Tree | 5 Admin | 6 Roles/Nametags | 7 Square Shine | 8 Top Donators | 9 UI Pack | M Limited Store | P Steal Egg
--- C Christmas | J Sakura Clash | U Street Sumo | 0 everything
--- L shows / hides the Roblox player list. The main menu is shown alone first; press PLAY to get to the kits.
+-- Showcase switcher: shows one UI kit at a time.
+-- Players walk into a glass booth in the hub to open a kit.
+-- Keyboard shortcuts, handy for screenshots:
+-- 1 HUD | 2 Shop/Index | 3 Roll | 4 Skill Tree | 5 Admin | 6 Roles/Nametags | 7 Square Shine | 8 Top Donators | 9 UI Pack
+-- M Limited Store | P Steal Egg | C Christmas | J Sakura Clash | U Street Sumo | 0 everything | L player list
+-- The main menu is shown alone first; press PLAY to get to the hub.
 local Players = game:GetService("Players")
 local StarterGui = game:GetService("StarterGui")
 local Lighting = game:GetService("Lighting")
 local UserInputService = game:GetService("UserInputService")
 local TweenService = game:GetService("TweenService")
 
-local playerGui = Players.LocalPlayer:WaitForChild("PlayerGui")
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+local hub = workspace:WaitForChild("ShowcaseHub")
+local stage = hub:WaitForChild("Stage")
 
+local function at(position, lookAt)
+	return CFrame.lookAt(position, lookAt)
+end
+
+-- every mode: the ScreenGuis it shows, where it takes the player, and the hint shown on arrival
+-- place = nil keeps the player where they are, "stage" uses the stage for screen-only kits
 local MODES = {
-	[Enum.KeyCode.One] = { name = "HUD Kit", guis = { "MainHUD" } },
-	[Enum.KeyCode.Two] = { name = "Shop / Index Buttons", guis = { "Ui Buttons" } },
-	[Enum.KeyCode.Three] = { name = "Roll & Reward Reveal", guis = { "Roll" } },
-	[Enum.KeyCode.Four] = { name = "Skill Tree (press K)", guis = { "SkillTree" } },
-	[Enum.KeyCode.Five] = { name = "Admin Panel (press F2)", guis = { "AdminPanel" } },
-	[Enum.KeyCode.Six] = { name = "Nametags & Roles (press H)", guis = { "RolesPanel" } },
-	[Enum.KeyCode.Seven] = { name = "Square Shine Buttons", guis = { "Shop Rebirth UI" } },
-	-- the board is 3D, so this mode hides the 2D kits and walks you up to it
-	[Enum.KeyCode.Eight] = { name = "Top Donators (walk up + press E)", guis = {}, standAt = Vector3.new(0, 3, -5), lookAt = Vector3.new(0, 3, -45) },
-	-- the full UI Pack: its HUD + screens, and walks you to its pads and stalls
-	[Enum.KeyCode.Nine] = { name = "UI Pack (walk onto a pad)", guis = { "UIPack", "Roll" }, standAt = Vector3.new(0, 3, 12), lookAt = Vector3.new(0, 3, 34) },
-	[Enum.KeyCode.M] = { name = "Limited Store (click the button on the left)", guis = { "LimitedStore" } },
-	-- the Steal Egg kit: its HUD and menus, and walks you to its stalls and pads
-	[Enum.KeyCode.P] = {
-		name = "Steal Egg Kit (walk onto a pad)",
+	hub = { title = "HUB", guis = {}, place = "hub", hint = "Walk into a glass booth to try a kit" },
+	hud = { title = "HUD KIT", guis = { "MainHUD" }, place = "stage", hint = "Click the buttons on the left and right" },
+	buttons = { title = "SHOP AND INDEX BUTTONS", guis = { "Ui Buttons" }, place = "stage", hint = "Hover and click the buttons" },
+	roll = { title = "ROLL AND REWARD REVEAL", guis = { "Roll" }, place = "stage", hint = "Press ROLL at the bottom of the screen" },
+	skill = { title = "SKILL TREE", guis = { "SkillTree" }, place = "stage", hint = "Press K or the tree button to open it" },
+	admin = { title = "ADMIN PANEL", guis = { "AdminPanel" }, place = "stage", hint = "Press F2 or click the crown on the right" },
+	nametag = { title = "NAMETAGS", guis = { "RolesPanel" }, place = "stage", hint = "Look at the tag above your head" },
+	shine = { title = "SQUARE SHINE BUTTONS", guis = { "Shop Rebirth UI" }, place = "stage", hint = "Hover the buttons" },
+	-- the board is 3D, so this mode walks you up to it
+	donators = {
+		title = "TOP DONATORS",
+		guis = {},
+		place = at(Vector3.new(0, 3, -5), Vector3.new(0, 3, -45)),
+		hint = "Walk up to the board and press E",
+	},
+	-- the full UI Pack: its HUD and screens, next to its pads and stalls
+	uipack = {
+		title = "UI PACK",
+		guis = { "UIPack", "Roll" },
+		place = at(Vector3.new(0, 3, 12), Vector3.new(0, 3, 34)),
+		hint = "Walk onto a pad to open a screen",
+	},
+	limited = { title = "LIMITED STORE", guis = { "LimitedStore" }, place = "stage", hint = "Click the cart button on the left" },
+	-- the Steal Egg kit: its HUD and menus, next to its stalls and pads
+	stealegg = {
+		title = "STEAL EGG KIT",
 		guis = { "HUD", "RobuxShop", "TrailShop", "GrowingEggs", "ActivePets", "PetFuse", "Index Menu New", "Sell Pets", "FreeGift" },
-		standAt = Vector3.new(-178, 3, -21),
-		lookAt = Vector3.new(-145, 3, -21),
+		place = at(Vector3.new(-178, 3, -21), Vector3.new(-145, 3, -21)),
+		hint = "Walk onto a pad or use the buttons",
 	},
 	-- the Christmas kit: its HUD (built at runtime as FrostbiteKit), shelf shop, backpack and advent calendar
-	[Enum.KeyCode.C] = {
-		name = "Christmas UI Kit (find the presents around the map)",
+	christmas = {
+		title = "CHRISTMAS UI KIT",
 		guis = { "FrostbiteKit", "ShelfShop", "Backpack", "Advent" },
 		effects = { "FrostbiteBlur", "FrostbiteTint" },
+		place = at(Vector3.new(60, 3, -100), Vector3.new(60, 3, 0)),
+		hint = "Press Search to find the hidden presents",
 	},
 	-- Sakura Clash: turning HomeScreen on shows its lobby scene (it takes the camera until you leave the mode)
-	[Enum.KeyCode.J] = {
-		name = "Sakura Clash UI Kit",
+	sakura = {
+		title = "SAKURA CLASH",
 		guis = { "HomeScreen", "SeasonPass", "SettingsUI", "InventoryUI", "LoadoutUI", "EmoteUI", "FriendsUI", "MailUI", "ShopUI", "QuestsUI", "SummonUI", "UnitsUI" },
 		effects = { "MenuBlur" },
+		place = "stage",
+		hint = "Open the menus from the lobby",
 	},
-	-- Street Sumo: its HUD and menus, and walks you to its donation boards
-	[Enum.KeyCode.U] = {
-		name = "Street Sumo UI Kit",
+	-- Street Sumo: its HUD and menus, next to its donation boards
+	sumo = {
+		title = "STREET SUMO",
 		guis = { "StreetSumoHUD", "StreetSumoMenus" },
-		standAt = Vector3.new(118, 3, -18),
-		lookAt = Vector3.new(150, 3, -18),
+		place = at(Vector3.new(118, 3, -18), Vector3.new(150, 3, -18)),
+		hint = "Try the menus and look at the boards",
 	},
-	[Enum.KeyCode.Zero] = { name = "Everything", guis = "all" },
+	everything = { title = "EVERYTHING", guis = "all", hint = "Every kit at once" },
+}
+
+local KEYS = {
+	[Enum.KeyCode.One] = "hud",
+	[Enum.KeyCode.Two] = "buttons",
+	[Enum.KeyCode.Three] = "roll",
+	[Enum.KeyCode.Four] = "skill",
+	[Enum.KeyCode.Five] = "admin",
+	[Enum.KeyCode.Six] = "nametag",
+	[Enum.KeyCode.Seven] = "shine",
+	[Enum.KeyCode.Eight] = "donators",
+	[Enum.KeyCode.Nine] = "uipack",
+	[Enum.KeyCode.M] = "limited",
+	[Enum.KeyCode.P] = "stealegg",
+	[Enum.KeyCode.C] = "christmas",
+	[Enum.KeyCode.J] = "sakura",
+	[Enum.KeyCode.U] = "sumo",
+	[Enum.KeyCode.Zero] = "everything",
 }
 
 -- left out of "everything": the Sakura lobby would take the camera away from the other kits
@@ -57,14 +101,14 @@ local NOT_IN_ALL = { HomeScreen = true }
 
 -- the kits' own open keys jump straight to their kit, so K / F2 / H always show something
 local OPEN_KEYS = {
-	[Enum.KeyCode.K] = MODES[Enum.KeyCode.Four],
-	[Enum.KeyCode.F2] = MODES[Enum.KeyCode.Five],
-	[Enum.KeyCode.H] = MODES[Enum.KeyCode.Six],
+	[Enum.KeyCode.K] = "skill",
+	[Enum.KeyCode.F2] = "admin",
+	[Enum.KeyCode.H] = "nametag",
 }
 
 -- kits whose own scripts switch their ScreenGuis on at start: keep them in line with the current mode
 local STICKY_GUIS = {}
-for _, n in MODES[Enum.KeyCode.P].guis do
+for _, n in MODES.stealegg.guis do
 	STICKY_GUIS[n] = true
 end
 
@@ -87,7 +131,7 @@ for _, coreType in { Enum.CoreGuiType.PlayerList, Enum.CoreGuiType.Backpack } do
 end
 local playerListShown = false
 
-local current = MODES[Enum.KeyCode.One]
+local current = MODES.hub
 local inMenu = true
 
 local function apply()
@@ -131,11 +175,11 @@ for _, child in Lighting:GetChildren() do
 	watchEffect(child)
 end
 
--- small mode hint that fades out so it never ends up in a screenshot
+-- short hint that fades out
 local hintGui = Instance.new("ScreenGui")
 hintGui.Name = "ShowcaseHint"
 hintGui.ResetOnSpawn = false
-hintGui.DisplayOrder = 100
+hintGui.DisplayOrder = 10000
 hintGui.Parent = playerGui
 
 local hint = Instance.new("TextLabel")
@@ -152,13 +196,13 @@ hint.Parent = hintGui
 Instance.new("UICorner", hint).CornerRadius = UDim.new(0, 8)
 
 local hintToken = 0
-local function showHint(text)
+local function showHint(text, seconds)
 	hintToken += 1
 	local token = hintToken
 	hint.Text = text
 	hint.TextTransparency = 0
 	hint.BackgroundTransparency = 0.35
-	task.delay(2.5, function()
+	task.delay(seconds or 2.5, function()
 		if token ~= hintToken then
 			return
 		end
@@ -166,13 +210,52 @@ local function showHint(text)
 	end)
 end
 
+local function moveTo(cf)
+	local character = player.Character
+	if not character then
+		return
+	end
+	character:PivotTo(cf)
+	-- turn the camera too, otherwise it keeps facing wherever it was
+	local back = -cf.LookVector * 12
+	workspace.CurrentCamera.CFrame = CFrame.lookAt(cf.Position + back + Vector3.new(0, 5, 0), cf.Position + cf.LookVector * 20)
+end
+
+local function placeFor(mode)
+	if mode.place == "hub" then
+		return hub.HubPoint.CFrame
+	elseif mode.place == "stage" then
+		return stage.StagePoint.CFrame
+	end
+	return mode.place
+end
+
+local function setMode(mode, travel)
+	-- leaving the Steal Egg kit: close its open menu so its background blur goes too
+	local stealEggHud = playerGui:FindFirstChild("HUD")
+	local closeMenu = stealEggHud and stealEggHud:FindFirstChild("CloseOpenMenu")
+	if closeMenu and mode ~= MODES.stealegg and mode.guis ~= "all" then
+		closeMenu:Fire()
+	end
+	current = mode
+	apply()
+	if travel then
+		local cf = placeFor(mode)
+		if cf then
+			moveTo(cf)
+		end
+	end
+	showHint(mode == MODES.hub and mode.hint or `{mode.title}  |  {mode.hint}`, 5)
+end
+
 local function watchMenu(menu)
 	local function update()
 		local wasInMenu = inMenu
 		inMenu = menu.Enabled
-		apply()
-		if wasInMenu and not inMenu then
-			showHint(`Keys 1-9, M, P, C, J and U switch kit  |  K / F2 / H open panels  |  0 = everything`)
+		if inMenu then
+			apply()
+		elseif wasInMenu then
+			setMode(MODES.hub, true)
 		end
 	end
 	menu:GetPropertyChangedSignal("Enabled"):Connect(update)
@@ -212,34 +295,47 @@ else
 	task.delay(3, function()
 		if not playerGui:FindFirstChild("MainMenu") then
 			inMenu = false
-			apply()
+			setMode(MODES.hub, false)
 		end
 	end)
 	apply()
+end
+
+-- booths: walking into a portal opens its kit
+local lastTouch = 0
+local function enterBooth(id)
+	if inMenu or os.clock() - lastTouch < 1.5 then
+		return
+	end
+	lastTouch = os.clock()
+	local mode = MODES[id]
+	if mode then
+		setMode(mode, true)
+	end
+end
+
+local function hookPortal(portal)
+	if not (portal:IsA("BasePart") and portal:GetAttribute("Kit")) then
+		return
+	end
+	portal.Touched:Connect(function(hit)
+		local character = player.Character
+		if character and hit:IsDescendantOf(character) then
+			enterBooth(portal:GetAttribute("Kit"))
+		end
+	end)
+end
+for _, d in hub:GetDescendants() do
+	hookPortal(d)
 end
 
 UserInputService.InputBegan:Connect(function(input, processed)
 	if processed or inMenu then
 		return
 	end
-	local mode = MODES[input.KeyCode]
-	if mode then
-		-- leaving the Steal Egg kit: close its open menu so its background blur goes too
-		local stealEggHud = playerGui:FindFirstChild("HUD")
-		local closeMenu = stealEggHud and stealEggHud:FindFirstChild("CloseOpenMenu")
-		if closeMenu and mode ~= MODES[Enum.KeyCode.P] and mode.guis ~= "all" then
-			closeMenu:Fire()
-		end
-		current = mode
-		apply()
-		showHint(mode.name)
-		local character = Players.LocalPlayer.Character
-		if mode.standAt and character then
-			character:PivotTo(CFrame.lookAt(mode.standAt, mode.lookAt))
-			-- turn the camera too, otherwise it keeps facing wherever it was
-			local back = (mode.standAt - mode.lookAt).Unit * 12
-			workspace.CurrentCamera.CFrame = CFrame.lookAt(mode.standAt + back + Vector3.new(0, 5, 0), mode.lookAt)
-		end
+	local id = KEYS[input.KeyCode]
+	if id then
+		setMode(MODES[id], true)
 		return
 	end
 	if input.KeyCode == Enum.KeyCode.L then
@@ -247,9 +343,9 @@ UserInputService.InputBegan:Connect(function(input, processed)
 		pcall(StarterGui.SetCoreGuiEnabled, StarterGui, Enum.CoreGuiType.PlayerList, playerListShown)
 		return
 	end
-	local openMode = OPEN_KEYS[input.KeyCode]
-	if openMode and current ~= openMode and current.guis ~= "all" then
-		current = openMode
+	local openId = OPEN_KEYS[input.KeyCode]
+	if openId and current ~= MODES[openId] and current.guis ~= "all" then
+		current = MODES[openId]
 		apply()
 	end
 end)
