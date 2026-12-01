@@ -1,5 +1,5 @@
 -- Showcase switcher: shows one UI kit at a time.
--- Players walk into a glass booth in the hub to open a kit.
+-- Players walk into a glass booth in the hub to open a kit, and press the HUB button (top left) to come back.
 -- Keyboard shortcuts, handy for screenshots:
 -- 1 HUD | 2 Shop/Index | 3 Roll | 4 Skill Tree | 5 Admin | 6 Roles/Nametags | 7 Square Shine | 8 Top Donators | 9 UI Pack
 -- M Limited Store | P Steal Egg | C Christmas | J Sakura Clash | U Street Sumo | 0 everything | L player list
@@ -175,7 +175,38 @@ for _, child in Lighting:GetChildren() do
 	watchEffect(child)
 end
 
--- short hint that fades out
+-- navigation: a HUB button in the top bar and a short hint that fades out
+local navGui = Instance.new("ScreenGui")
+navGui.Name = "ShowcaseNav"
+navGui.ResetOnSpawn = false
+navGui.DisplayOrder = 10000
+navGui.ScreenInsets = Enum.ScreenInsets.TopbarSafeInsets
+navGui.Parent = playerGui
+
+local hubButton = Instance.new("TextButton")
+hubButton.Name = "HubButton"
+hubButton.AnchorPoint = Vector2.new(0, 0.5)
+hubButton.Position = UDim2.new(0, 8, 0.5, 0)
+hubButton.Size = UDim2.new(0, 104, 1, -8)
+hubButton.BackgroundColor3 = Color3.fromRGB(0, 150, 235)
+hubButton.Text = "< HUB"
+hubButton.TextColor3 = Color3.new(1, 1, 1)
+hubButton.TextScaled = true
+hubButton.FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json")
+hubButton.AutoButtonColor = true
+hubButton.Visible = false
+hubButton.Parent = navGui
+Instance.new("UICorner", hubButton).CornerRadius = UDim.new(1, 0)
+local padding = Instance.new("UIPadding")
+padding.PaddingTop = UDim.new(0, 6)
+padding.PaddingBottom = UDim.new(0, 6)
+padding.Parent = hubButton
+local stroke = Instance.new("UIStroke")
+stroke.Color = Color3.fromRGB(0, 60, 110)
+stroke.Thickness = 2
+stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+stroke.Parent = hubButton
+
 local hintGui = Instance.new("ScreenGui")
 hintGui.Name = "ShowcaseHint"
 hintGui.ResetOnSpawn = false
@@ -249,6 +280,7 @@ local function setMode(mode, travel)
 	end
 	current = mode
 	apply()
+	hubButton.Visible = not inMenu and mode ~= MODES.hub
 	if mode.place == "stage" then
 		updateBackdrop(mode)
 	end
@@ -266,6 +298,7 @@ local function watchMenu(menu)
 		local wasInMenu = inMenu
 		inMenu = menu.Enabled
 		if inMenu then
+			hubButton.Visible = false
 			apply()
 		elseif wasInMenu then
 			setMode(MODES.hub, true)
@@ -342,6 +375,12 @@ for _, d in hub:GetDescendants() do
 	hookPortal(d)
 end
 
+hubButton.Activated:Connect(function()
+	if not inMenu then
+		setMode(MODES.hub, true)
+	end
+end)
+
 UserInputService.InputBegan:Connect(function(input, processed)
 	if processed or inMenu then
 		return
@@ -360,5 +399,6 @@ UserInputService.InputBegan:Connect(function(input, processed)
 	if openId and current ~= MODES[openId] and current.guis ~= "all" then
 		current = MODES[openId]
 		apply()
+		hubButton.Visible = true
 	end
 end)
