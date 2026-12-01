@@ -381,6 +381,13 @@ hubButton.Activated:Connect(function()
 	end
 end)
 
+-- respawning always lands in the hub, so the hub shows no kit
+player.CharacterAdded:Connect(function()
+	if not inMenu and current ~= MODES.hub then
+		setMode(MODES.hub, false)
+	end
+end)
+
 UserInputService.InputBegan:Connect(function(input, processed)
 	if processed or inMenu then
 		return
