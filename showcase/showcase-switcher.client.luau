@@ -293,8 +293,24 @@ local function setMode(mode, travel)
 	showHint(mode == MODES.hub and mode.hint or `{mode.title}  |  {mode.hint}`, 5)
 end
 
+-- the Main Menu booth brings back a fresh copy of the title screen
+local function reopenMenu()
+	local template = StarterGui:FindFirstChild("MainMenu")
+	if not template then
+		return
+	end
+	local old = playerGui:FindFirstChild("MainMenu")
+	if old then
+		old:Destroy()
+	end
+	template:Clone().Parent = playerGui
+end
+
 local function watchMenu(menu)
 	local function update()
+		if menu.Parent ~= playerGui then
+			return
+		end
 		local wasInMenu = inMenu
 		inMenu = menu.Enabled
 		if inMenu then
@@ -354,6 +370,10 @@ local function enterBooth(id)
 		return
 	end
 	lastTouch = os.clock()
+	if id == "mainmenu" then
+		reopenMenu()
+		return
+	end
 	local mode = MODES[id]
 	if mode then
 		setMode(mode, true)
