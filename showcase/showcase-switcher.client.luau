@@ -9,7 +9,9 @@ local StarterGui = game:GetService("StarterGui")
 local Lighting = game:GetService("Lighting")
 local UserInputService = game:GetService("UserInputService")
 local TweenService = game:GetService("TweenService")
+local RunService = game:GetService("RunService")
 
+local IS_STUDIO = RunService:IsStudio()
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
 local hub = workspace:WaitForChild("ShowcaseHub")
@@ -126,8 +128,10 @@ for _, mode in MODES do
 	end
 end
 
-for _, coreType in { Enum.CoreGuiType.PlayerList, Enum.CoreGuiType.Backpack } do
-	pcall(StarterGui.SetCoreGuiEnabled, StarterGui, coreType, false)
+-- the kits bring their own hotbars; the player list is only hidden in Studio, for clean screenshots
+pcall(StarterGui.SetCoreGuiEnabled, StarterGui, Enum.CoreGuiType.Backpack, false)
+if IS_STUDIO then
+	pcall(StarterGui.SetCoreGuiEnabled, StarterGui, Enum.CoreGuiType.PlayerList, false)
 end
 local playerListShown = false
 
