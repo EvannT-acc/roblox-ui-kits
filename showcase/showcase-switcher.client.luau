@@ -57,7 +57,7 @@ local MODES = {
 		title = "CHRISTMAS UI KIT",
 		guis = { "FrostbiteKit", "ShelfShop", "Backpack", "Advent" },
 		effects = { "FrostbiteBlur", "FrostbiteTint" },
-		place = at(Vector3.new(60, 3, -100), Vector3.new(60, 3, 0)),
+		place = at(Vector3.new(100, 3, -185), Vector3.new(100, 3, -110)),
 		hint = "Press Search to find the hidden presents",
 	},
 	-- Sakura Clash: turning HomeScreen on shows its lobby scene (it takes the camera until you leave the mode)
