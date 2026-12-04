@@ -1,6 +1,6 @@
 -- Showcase switcher: shows one UI kit at a time.
 -- Players walk into a glass booth in the hub to open a kit, and press the HUB button (top left) to come back.
--- Keyboard shortcuts, handy for screenshots:
+-- Keyboard shortcuts in Studio only, handy for screenshots (live players keep their keys for the kits):
 -- 1 HUD | 2 Shop/Index | 3 Roll | 4 Skill Tree | 5 Admin | 6 Roles/Nametags | 7 Square Shine | 8 Top Donators | 9 UI Pack
 -- M Limited Store | P Steal Egg | C Christmas | J Sakura Clash | U Street Sumo | 0 everything | L player list
 -- The main menu is shown alone first; press PLAY to get to the hub.
@@ -404,7 +404,7 @@ player.CharacterAdded:Connect(function()
 end)
 
 UserInputService.InputBegan:Connect(function(input, processed)
-	if processed or inMenu then
+	if processed or inMenu or not IS_STUDIO then
 		return
 	end
 	local id = KEYS[input.KeyCode]
