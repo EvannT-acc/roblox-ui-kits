@@ -22,6 +22,14 @@ The kits are Roblox model files (`.rbxm`), so changes are made in Roblox Studio.
 6. Update the README when install steps, settings or the look of a kit change. Screenshots go in `docs/images/` as JPEG files.
 7. Open a pull request and fill in the checklist.
 
+## Adding a kit to the showcase
+
+The showcase place opens every kit from a glass booth in the hub.
+
+1. Duplicate a booth in `Workspace > ShowcaseHub > Booths`, rename it and set its `Kit` attribute (on the model and on its `Portal` part) to a new mode name.
+2. Add that mode to `MODES` in `showcase/showcase-switcher.client.luau`, with the kit's ScreenGuis and where it takes the player (`"stage"` for screen-only kits).
+3. Copy the script into `StarterPlayer > StarterPlayerScripts > ShowcaseSwitcher` and test every booth in a playtest.
+
 ## Guidelines
 
 - Each kit must stay self-contained: no dependency on another kit or on third-party packages.
