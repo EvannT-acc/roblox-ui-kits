@@ -1,11 +1,11 @@
 -- Showcase switcher: shows one UI kit at a time.
--- Players walk into a glass booth in the hub to open a kit, and press the HUB button (top left) to come back.
+-- Players start in the hub, walk into a glass booth to open a kit, and press the HUB button (top left) to come back.
 -- Keyboard shortcuts in Studio only, handy for screenshots (live players keep their keys for the kits):
 -- 1 HUD | 2 Shop/Index | 3 Roll | 4 Skill Tree | 5 Admin | 6 Roles/Nametags | 7 Square Shine | 8 Top Donators | 9 UI Pack
 -- M Limited Store | P Steal Egg | C Christmas | J Sakura Clash | U Street Sumo | 0 everything | L player list
--- The main menu is shown alone first; press PLAY to get to the hub.
 local Players = game:GetService("Players")
 local StarterGui = game:GetService("StarterGui")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Lighting = game:GetService("Lighting")
 local UserInputService = game:GetService("UserInputService")
 local TweenService = game:GetService("TweenService")
@@ -25,6 +25,8 @@ end
 -- place = nil keeps the player where they are, "stage" uses the stage for screen-only kits
 local MODES = {
 	hub = { title = "HUB", guis = {}, place = "hub", hint = "Walk into a glass booth to try a kit" },
+	-- the title screen has its own camera, so the player stays where they are
+	mainmenu = { title = "MAIN MENU", guis = {}, hint = "Press PLAY to close it" },
 	hud = { title = "HUD KIT", guis = { "MainHUD" }, place = "stage", hint = "Click the buttons on the left and right" },
 	buttons = { title = "SHOP AND INDEX BUTTONS", guis = { "Ui Buttons" }, place = "stage", hint = "Hover and click the buttons" },
 	roll = { title = "ROLL AND REWARD REVEAL", guis = { "Roll" }, place = "stage", hint = "Press ROLL at the bottom of the screen" },
@@ -136,19 +138,16 @@ end
 local playerListShown = false
 
 local current = MODES.hub
-local inMenu = true
 
 local function apply()
 	local visible = {}
-	if not inMenu then
-		if current.guis == "all" then
-			for n in KIT_GUIS do
-				visible[n] = not NOT_IN_ALL[n]
-			end
-		else
-			for _, n in current.guis do
-				visible[n] = true
-			end
+	if current.guis == "all" then
+		for n in KIT_GUIS do
+			visible[n] = not NOT_IN_ALL[n]
+		end
+	else
+		for _, n in current.guis do
+			visible[n] = true
 		end
 	end
 	for _, gui in playerGui:GetChildren() do
@@ -159,7 +158,7 @@ local function apply()
 	-- a kit's blur and tint only count in its own mode, so a menu left open never shows over another kit
 	for name, mode in EFFECT_MODE do
 		local effect = Lighting:FindFirstChild(name)
-		local wanted = not inMenu and current == mode
+		local wanted = current == mode
 		if effect and effect.Enabled ~= wanted then
 			effect.Enabled = wanted
 		end
@@ -178,6 +177,7 @@ Lighting.ChildAdded:Connect(watchEffect)
 for _, child in Lighting:GetChildren() do
 	watchEffect(child)
 end
+local camera = workspace.CurrentCamera
 
 -- navigation: a HUB button in the top bar and a short hint that fades out
 local navGui = Instance.new("ScreenGui")
@@ -254,7 +254,7 @@ local function moveTo(cf)
 	character:PivotTo(cf)
 	-- turn the camera too, otherwise it keeps facing wherever it was
 	local back = -cf.LookVector * 12
-	workspace.CurrentCamera.CFrame = CFrame.lookAt(cf.Position + back + Vector3.new(0, 5, 0), cf.Position + cf.LookVector * 20)
+	camera.CFrame = CFrame.lookAt(cf.Position + back + Vector3.new(0, 5, 0), cf.Position + cf.LookVector * 20)
 end
 
 local function placeFor(mode)
@@ -266,18 +266,91 @@ local function placeFor(mode)
 	return mode.place
 end
 
-local function setMode(mode, travel)
-	-- leaving the Steal Egg kit: close its open menu so its background blur goes too
+-- the title screen locks the camera and the controls; give both back to the player
+local function releasePlayer()
+	camera.CameraType = Enum.CameraType.Custom
+	camera.FieldOfView = 70
+	local character = player.Character
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	if humanoid then
+		camera.CameraSubject = humanoid
+	end
+	local module = player:FindFirstChild("PlayerScripts") and player.PlayerScripts:FindFirstChild("PlayerModule")
+	if module then
+		pcall(function()
+			require(module):GetControls():Enable()
+		end)
+	end
+end
+
+local setMode
+local menuClosed -- watches the open title screen for PLAY
+
+local function closeMainMenu()
+	if menuClosed then
+		menuClosed:Disconnect()
+		menuClosed = nil
+	end
+	local menu = playerGui:FindFirstChild("MainMenu")
+	if not menu then
+		return
+	end
+	local scene = menu:FindFirstChild("MenuScene")
+	local reset = scene and scene:FindFirstChild("Event")
+	if reset then
+		reset:Fire(player)
+	end
+	-- switching it off first lets the menu clear its avatar and props from the world
+	menu.Enabled = false
+	menu:Destroy()
+end
+
+local function openMainMenu()
+	closeMainMenu()
+	local template = ReplicatedStorage:FindFirstChild("MainMenu")
+	if not template then
+		return
+	end
+	local menu = template:Clone()
+	menu.Parent = playerGui
+	-- PLAY (or any other way the menu closes) brings the player back to the hub
+	menuClosed = menu:GetPropertyChangedSignal("Enabled"):Connect(function()
+		if not menu.Enabled and current == MODES.mainmenu then
+			task.defer(function()
+				setMode(MODES.hub, true)
+			end)
+		end
+	end)
+end
+
+-- leaving a kit closes what it left open: the title screen, the Steal Egg menu, the camera
+local function leaveKit(old)
+	if old == MODES.mainmenu then
+		closeMainMenu()
+	end
 	local stealEggHud = playerGui:FindFirstChild("HUD")
 	local closeMenu = stealEggHud and stealEggHud:FindFirstChild("CloseOpenMenu")
-	if closeMenu and mode ~= MODES.stealegg and mode.guis ~= "all" then
+	if closeMenu and old == MODES.stealegg then
 		closeMenu:Fire()
 	end
+	if old ~= MODES.sakura then
+		releasePlayer()
+	end
+end
+
+function setMode(mode, travel)
+	local old = current
 	current = mode
+	if old ~= mode then
+		leaveKit(old)
+	end
 	apply()
-	hubButton.Visible = not inMenu and mode ~= MODES.hub
+	hubButton.Visible = mode ~= MODES.hub
 	if mode.place == "stage" then
 		updateBackdrop(mode)
+	end
+	if mode == MODES.mainmenu then
+		openMainMenu()
 	end
 	if travel then
 		local cf = placeFor(mode)
@@ -286,37 +359,6 @@ local function setMode(mode, travel)
 		end
 	end
 	showHint(mode == MODES.hub and mode.hint or `{mode.title}  |  {mode.hint}`, 5)
-end
-
--- the Main Menu booth brings back a fresh copy of the title screen
-local function reopenMenu()
-	local template = StarterGui:FindFirstChild("MainMenu")
-	if not template then
-		return
-	end
-	local old = playerGui:FindFirstChild("MainMenu")
-	if old then
-		old:Destroy()
-	end
-	template:Clone().Parent = playerGui
-end
-
-local function watchMenu(menu)
-	local function update()
-		if menu.Parent ~= playerGui then
-			return
-		end
-		local wasInMenu = inMenu
-		inMenu = menu.Enabled
-		if inMenu then
-			hubButton.Visible = false
-			apply()
-		elseif wasInMenu then
-			setMode(MODES.hub, true)
-		end
-	end
-	menu:GetPropertyChangedSignal("Enabled"):Connect(update)
-	update()
 end
 
 local function watchSticky(gui)
@@ -328,12 +370,7 @@ local function watchSticky(gui)
 end
 
 playerGui.ChildAdded:Connect(function(child)
-	if not child:IsA("ScreenGui") then
-		return
-	end
-	if child.Name == "MainMenu" then
-		watchMenu(child)
-	elseif KIT_GUIS[child.Name] then
+	if child:IsA("ScreenGui") and KIT_GUIS[child.Name] then
 		task.defer(apply)
 		watchSticky(child)
 	end
@@ -344,33 +381,15 @@ for _, child in playerGui:GetChildren() do
 	end
 end
 
-local menu = playerGui:FindFirstChild("MainMenu")
-if menu then
-	watchMenu(menu)
-else
-	-- MainMenu may arrive a moment later; keep kits hidden until we know
-	task.delay(3, function()
-		if not playerGui:FindFirstChild("MainMenu") then
-			inMenu = false
-			setMode(MODES.hub, false)
-		end
-	end)
-	apply()
-end
-
 -- booths: walking into a portal opens its kit
 local lastTouch = 0
 local function enterBooth(id)
-	if inMenu or os.clock() - lastTouch < 1.5 then
+	if os.clock() - lastTouch < 1.5 then
 		return
 	end
 	lastTouch = os.clock()
-	if id == "mainmenu" then
-		reopenMenu()
-		return
-	end
 	local mode = MODES[id]
-	if mode then
+	if mode and mode ~= current then
 		setMode(mode, true)
 	end
 end
@@ -391,20 +410,19 @@ for _, d in hub:GetDescendants() do
 end
 
 hubButton.Activated:Connect(function()
-	if not inMenu then
-		setMode(MODES.hub, true)
-	end
+	setMode(MODES.hub, true)
 end)
 
--- respawning always lands in the hub, so the hub shows no kit
+-- players start in the hub, and respawning always lands there too, so the hub shows no kit
+setMode(MODES.hub, false)
 player.CharacterAdded:Connect(function()
-	if not inMenu and current ~= MODES.hub then
+	if current ~= MODES.hub then
 		setMode(MODES.hub, false)
 	end
 end)
 
 UserInputService.InputBegan:Connect(function(input, processed)
-	if processed or inMenu or not IS_STUDIO then
+	if processed or not IS_STUDIO then
 		return
 	end
 	local id = KEYS[input.KeyCode]
@@ -419,8 +437,6 @@ UserInputService.InputBegan:Connect(function(input, processed)
 	end
 	local openId = OPEN_KEYS[input.KeyCode]
 	if openId and current ~= MODES[openId] and current.guis ~= "all" then
-		current = MODES[openId]
-		apply()
-		hubButton.Visible = true
+		setMode(MODES[openId], true)
 	end
 end)
