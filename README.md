@@ -93,28 +93,13 @@ Kits that save player data need DataStores in Studio:
 
 ### Try everything at once
 
-[`showcase/showcase.rbxl`](showcase/showcase.rbxl) is a place file with every kit already installed. Open it in Studio, press Play, then press **PLAY** on the main menu. Use the keys below to switch between kits.
+[`showcase/showcase.rbxl`](showcase/showcase.rbxl) is a place file with every kit already installed. Open it in Studio, press Play, then press **PLAY** on the main menu.
 
-| Key | Shows |
-| --- | --- |
-| `1` | HUD Kit |
-| `2` | Shop and Index Buttons |
-| `3` | Roll and Reward Reveal |
-| `4` or `K` | Skill Tree |
-| `5` or `F2` | Admin Panel |
-| `6` or `H` | Nametags and Roles panel |
-| `7` | Square Shine Buttons |
-| `8` | Top Donators (walk up to the board and press `E`) |
-| `9` | UI Pack (walk onto a pad) |
-| `M` | Limited Store (click the cart button on the left) |
-| `P` | Steal Egg Kit (walk onto a pad) |
-| `C` | Christmas UI Kit (press Search to find the presents) |
-| `J` | Sakura Clash (lobby and menus) |
-| `U` | Street Sumo (walk up to the donation boards) |
-| `0` | Everything at once |
-| `L` | Toggle the Roblox player list |
+You arrive in a hub with a glass booth for every kit. Walk into a booth to open its kit, and press **HUB** at the top left to come back. Kits that only live on screen open on a stage, the others take you to their part of the map.
 
-The switcher logic lives in [`showcase/showcase-switcher.client.luau`](showcase/showcase-switcher.client.luau).
+![Showcase hub](docs/images/showcase-hub.jpg)
+
+In Studio, the keys listed at the top of [`showcase/showcase-switcher.client.luau`](showcase/showcase-switcher.client.luau) also switch kits directly, which is handy for screenshots.
 
 ## Kits
 
