@@ -1,5 +1,5 @@
 -- Showcase switcher: shows one UI kit at a time.
--- Players start in the hub, walk into a glass booth to open a kit, and press the HUB button (top left) to come back.
+-- Players start in the hub, press E at a glass booth to open a kit, and press the HUB button (top left) to come back.
 -- Keyboard shortcuts in Studio only, handy for screenshots (live players keep their keys for the kits):
 -- 1 HUD | 2 Shop/Index | 3 Roll | 4 Skill Tree | 5 Admin | 6 Roles/Nametags | 7 Square Shine | 8 Top Donators | 9 UI Pack
 -- M Limited Store | P Steal Egg | C Christmas | J Sakura Clash | U Street Sumo | 0 everything | L player list
@@ -24,7 +24,7 @@ end
 -- every mode: the ScreenGuis it shows, where it takes the player, and the hint shown on arrival
 -- place = nil keeps the player where they are, "stage" uses the stage for screen-only kits
 local MODES = {
-	hub = { title = "HUB", guis = {}, place = "hub", hint = "Walk into a glass booth to try a kit" },
+	hub = { title = "HUB", guis = {}, place = "hub", hint = "Press E at a glass booth to try a kit" },
 	-- the title screen has its own camera, so the player stays where they are
 	mainmenu = { title = "MAIN MENU", guis = {}, hint = "Press PLAY to close it" },
 	hud = { title = "HUD KIT", guis = { "MainHUD" }, place = "stage", hint = "Click the buttons on the left and right" },
@@ -381,32 +381,26 @@ for _, child in playerGui:GetChildren() do
 	end
 end
 
--- booths: walking into a portal opens its kit
-local lastTouch = 0
+-- booths: press E at a booth to open its kit
+local lastUse = 0
 local function enterBooth(id)
-	if os.clock() - lastTouch < 1.5 then
+	if os.clock() - lastUse < 0.5 then
 		return
 	end
-	lastTouch = os.clock()
+	lastUse = os.clock()
 	local mode = MODES[id]
 	if mode and mode ~= current then
 		setMode(mode, true)
 	end
 end
 
-local function hookPortal(portal)
-	if not (portal:IsA("BasePart") and portal:GetAttribute("Kit")) then
-		return
-	end
-	portal.Touched:Connect(function(hit)
-		local character = player.Character
-		if character and hit:IsDescendantOf(character) then
-			enterBooth(portal:GetAttribute("Kit"))
-		end
-	end)
-end
 for _, d in hub:GetDescendants() do
-	hookPortal(d)
+	if d:IsA("ProximityPrompt") and d.Parent:GetAttribute("Kit") then
+		local id = d.Parent:GetAttribute("Kit")
+		d.Triggered:Connect(function()
+			enterBooth(id)
+		end)
+	end
 end
 
 hubButton.Activated:Connect(function()
