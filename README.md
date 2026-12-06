@@ -15,7 +15,7 @@ Drop a model into Studio, press Play, and every kit works out of the box.
 [![Repo size](https://img.shields.io/github/repo-size/EvannT-acc/roblox-ui-kits)](https://github.com/EvannT-acc/roblox-ui-kits)
 [![Stars](https://img.shields.io/github/stars/EvannT-acc/roblox-ui-kits?style=flat)](https://github.com/EvannT-acc/roblox-ui-kits/stargazers)
 
-![Main Menu](docs/images/main-menu.jpg)
+![Showcase hub](docs/images/showcase-hub.jpg)
 
 </div>
 
@@ -97,7 +97,9 @@ Kits that save player data need DataStores in Studio:
 
 You arrive in a hub with a glass booth for every kit. Walk into a booth to open its kit, and press **HUB** at the top left to come back. Kits that only live on screen open on a stage, the others take you to their part of the map.
 
-![Showcase hub](docs/images/showcase-hub.jpg)
+| | |
+| --- | --- |
+| ![Showcase booths](docs/images/showcase-booths.jpg) | ![Showcase stage](docs/images/showcase-stage.jpg) |
 
 In Studio, the keys listed at the top of [`showcase/showcase-switcher.client.luau`](showcase/showcase-switcher.client.luau) also switch kits directly, which is handy for screenshots.
 
