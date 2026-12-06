@@ -474,8 +474,8 @@ Other scripts can open a menu with `PlayerGui.StreetSumoMenus.Open:Fire("Shop", 
 | Path | Contents |
 | --- | --- |
 | `kits/` | Kit models (`.rbxm`), one file per kit |
-| `showcase/showcase.rbxl` | Place with every kit installed |
-| `showcase/showcase-switcher.client.luau` | Key switcher used in the showcase place |
+| `showcase/showcase.rbxl` | Showcase place with every kit installed |
+| `showcase/showcase-switcher.client.luau` | Booths, HUB button and kit switching used in the showcase |
 | `docs/images/` | Screenshots used in this README |
 | `.github/` | Issue templates, contributing guide, code of conduct, security and accessibility notes |
 | `LICENSE` | MIT License |
