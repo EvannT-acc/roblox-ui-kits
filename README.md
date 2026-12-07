@@ -19,6 +19,16 @@ Drop a model into Studio, press Play, and every kit works out of the box.
 
 </div>
 
+## Live Showcase
+
+Every kit runs live in one Roblox place. Walk into a glass booth to open a kit, then press **HUB** at the top left to come back.
+
+To try it in Studio, open [`showcase/showcase.rbxl`](showcase/showcase.rbxl), press Play, then **PLAY** on the main menu.
+
+| | |
+| --- | --- |
+| ![Showcase booths](docs/images/showcase-booths.jpg) | ![Showcase stage](docs/images/showcase-stage.jpg) |
+
 ## Overview
 
 Each kit ships as a single `.rbxm` model in [`kits/`](kits). Every kit has its own scripts, assets, sounds and animations, and none of them depends on another kit. You can install one or several in the same game.
@@ -43,65 +53,12 @@ Each kit ships as a single `.rbxm` model in [`kits/`](kits). Every kit has its o
 
 ## Getting Started
 
-### Requirements
-
-- Roblox Studio
-- For kits that save data (HUD Kit, Skill Tree, Admin Panel, Nametag Kit, Top Donators, UI Pack, Steal Egg Kit, Christmas UI Kit, Sakura Clash, Street Sumo): a **published** game with **Game Settings > Security > Enable Studio Access to API Services** turned on
-
-### Download the files
-
-- **Everything:** click the green **Code** button at the top of this page, then **Download ZIP**, and extract it.
-- **Latest release:** every kit and the showcase place are attached to the latest [release](https://github.com/EvannT-acc/roblox-ui-kits/releases/latest).
-- **One kit:** open [`kits/`](kits), click the `.rbxm` file you want, then click the **Download raw file** button (arrow icon) at the top right of the file view.
-
-### Open the files in Roblox Studio
-
-There are two kinds of files in this repository, and Studio opens them differently.
-
-**A place file (`.rbxl`), used for the showcase**
-
-1. Start Roblox Studio.
-2. Open the **File** menu at the top left.
-3. Choose **Open from File...** (shortcut `Ctrl + O` on Windows, `Cmd + O` on macOS).
-4. Select `showcase/showcase.rbxl` and click **Open**.
-
-The whole place opens in a new tab, with every kit already installed.
-
-**A model file (`.rbxm`), used for each kit**
-
-1. Open your own game in Studio.
-2. If the Explorer panel is hidden, open it from the **Home** tab with the **Explorer** button (or **Window > Explorer**).
-3. In the Explorer, right-click the service named in the kit's install notes (for example **Workspace** or **StarterGui**).
-4. Choose **Insert from File...**, select the `.rbxm` file and click **Open**.
-
-You can also drag a `.rbxm` file from your file explorer straight into the Studio viewport. It is inserted into `Workspace`, and you can then move its parts where the install notes say.
-
-**Turning on saving**
-
-Kits that save player data need DataStores in Studio:
-
-1. Publish your game once with **File > Publish to Roblox**.
-2. Open **Home > Game Settings > Security**.
-3. Turn on **Enable Studio Access to API Services** and click **Save**.
-
-### Install a kit
-
-1. Download the `.rbxm` file you want from [`kits/`](kits).
-2. Insert it into your game as shown in [Open the files in Roblox Studio](#open-the-files-in-roblox-studio).
-3. Follow the install notes for that kit below. Every kit also contains a `README` script with the same steps.
+1. Download a kit from [`kits/`](kits) (open the file, then **Download raw file**), or every kit at once from the latest [release](https://github.com/EvannT-acc/roblox-ui-kits/releases/latest).
+2. In Studio, right-click the service named in the kit's install line and choose **Insert from File...**. You can also drag the `.rbxm` into the viewport.
+3. Follow the install line below. Every kit also contains a `README` script with the same steps and the list of settings.
 4. Press Play.
 
-### Try everything at once
-
-[`showcase/showcase.rbxl`](showcase/showcase.rbxl) is a place file with every kit already installed. Open it in Studio, press Play, then press **PLAY** on the main menu.
-
-You arrive in a hub with a glass booth for every kit. Walk into a booth to open its kit, and press **HUB** at the top left to come back. Kits that only live on screen open on a stage, the others take you to their part of the map.
-
-| | |
-| --- | --- |
-| ![Showcase booths](docs/images/showcase-booths.jpg) | ![Showcase stage](docs/images/showcase-stage.jpg) |
-
-In Studio, the keys listed at the top of [`showcase/showcase-switcher.client.luau`](showcase/showcase-switcher.client.luau) also switch kits directly, which is handy for screenshots.
+Settings live in each kit's config module or attributes. Kits that save data need a published game with **Game Settings > Security > Enable Studio Access to API Services** turned on to save in Studio.
 
 ## Kits
 
