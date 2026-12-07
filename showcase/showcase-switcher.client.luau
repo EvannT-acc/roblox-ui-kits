@@ -1,5 +1,6 @@
 -- Showcase switcher: shows one UI kit at a time.
 -- Players start in the hub, press E at a glass booth to open a kit, and press the HUB button (top left) to come back.
+-- Every kit area sits far from the others, so each one is seen on its own.
 -- Keyboard shortcuts in Studio only, handy for screenshots (live players keep their keys for the kits):
 -- 1 HUD | 2 Shop/Index | 3 Roll | 4 Skill Tree | 5 Admin | 6 Roles/Nametags | 7 Square Shine | 8 Top Donators | 9 UI Pack
 -- M Limited Store | P Steal Egg | C Christmas | J Sakura Clash | U Street Sumo | 0 everything | L player list
@@ -38,7 +39,7 @@ local MODES = {
 	donators = {
 		title = "TOP DONATORS",
 		guis = {},
-		place = at(Vector3.new(0, 3, -5), Vector3.new(0, 3, -45)),
+		place = at(Vector3.new(-4000, 3, -5), Vector3.new(-4000, 3, -45)),
 		hint = "Walk up to the board and press E",
 	},
 	-- the full UI Pack: its HUD and screens, next to its pads and stalls
@@ -53,7 +54,7 @@ local MODES = {
 	stealegg = {
 		title = "STEAL EGG KIT",
 		guis = { "HUD", "RobuxShop", "TrailShop", "GrowingEggs", "ActivePets", "PetFuse", "Index Menu New", "Sell Pets", "FreeGift" },
-		place = at(Vector3.new(-178, 3, -21), Vector3.new(-145, 3, -21)),
+		place = at(Vector3.new(-4028, 3, 4000), Vector3.new(-3995, 3, 4000)),
 		hint = "Walk onto a pad or use the buttons",
 	},
 	-- the Christmas kit: its HUD (built at runtime as FrostbiteKit), shelf shop, backpack and advent calendar
@@ -61,7 +62,7 @@ local MODES = {
 		title = "CHRISTMAS UI KIT",
 		guis = { "FrostbiteKit", "ShelfShop", "Backpack", "Advent" },
 		effects = { "FrostbiteBlur", "FrostbiteTint" },
-		place = at(Vector3.new(100, 3, -185), Vector3.new(100, 3, -110)),
+		place = at(Vector3.new(4000, 3, 3925), Vector3.new(4000, 3, 4000)),
 		hint = "Press Search to find the hidden presents",
 	},
 	-- Sakura Clash: turning HomeScreen on shows its lobby scene (it takes the camera until you leave the mode)
@@ -76,7 +77,7 @@ local MODES = {
 	sumo = {
 		title = "STREET SUMO",
 		guis = { "StreetSumoHUD", "StreetSumoMenus" },
-		place = at(Vector3.new(118, 3, -18), Vector3.new(150, 3, -18)),
+		place = at(Vector3.new(4118, 3, -18), Vector3.new(4150, 3, -18)),
 		hint = "Try the menus and look at the boards",
 	},
 	everything = { title = "EVERYTHING", guis = "all", hint = "Every kit at once" },
