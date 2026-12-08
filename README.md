@@ -102,92 +102,33 @@ Honeycomb skill tree with four paths, zoom and drag, upgrade costs and saving.
 
 ## Admin Panel
 
-A styled admin panel on top of the HD Admin command engine: home dashboard, searchable command grid, player list, moderation with timed bans, roles, emotes, outfits and settings. Command results show as toasts in the same style.
+Styled admin panel on top of the HD Admin engine: dashboard, commands, players, moderation, roles and toasts.
+
+**Install:** drag each numbered part into the service it names, then **Ungroup** it. Press `F2` in game.
 
 | | |
 | --- | --- |
 | ![Admin Panel](docs/images/admin-panel.jpg) | ![Admin commands](docs/images/admin-commands.jpg) |
 
-**Install:** the model contains four numbered parts. Drag each one into the service it is named after, then **Ungroup** it.
-
-| Part | Destination | Result |
-| --- | --- | --- |
-| `1 - Workspace` | `Workspace` | `Workspace > HD Admin` (keep this name) |
-| `2 - StarterGui` | `StarterGui` | `StarterGui > AdminPanel` |
-| `3 - ServerStorage` | `ServerStorage` | `ServerStorage > AdminJail` |
-| `4 - MaterialService` | `MaterialService` | `MaterialService > Studs` |
-
-Open the panel with the crown button on the right side of the screen or with `F2`. The game owner (or group owner) is Owner automatically.
-
-**Giving admin to someone:**
-
-- In game: open the panel, go to **Roles**, pick a role, type the username and confirm.
-- In Studio: add their UserId to `Workspace > HD Admin > Config > Roles > Admin > giveToUsers`.
-
-Ranks: Owner (6), Dev (5), Admin (4), Mod (3), Fun (2), Player (1). Nobody can ban a player with the same or a higher rank.
-
-**Settings:** `StarterGui > AdminPanel > AdminController` Attributes, `Keybind` (default `F2`) and `MinRank` (default 2). The jail model used by `;jail` is `ServerStorage > AdminJail`.
-
 ## Nametag Kit
 
-Overhead tags with a role badge, country flag, display name and a live microphone indicator. Owners and admins get a Roles panel (`H`) to give roles and create custom tags. Roles and custom tags are saved.
+Overhead tags with role, country flag and live mic, plus a Roles panel to give roles and create custom tags.
+
+**Install:** move the contents of the four numbered folders into the services they name. Press `H` for the Roles panel.
 
 | | |
 | --- | --- |
 | ![Nametag](docs/images/nametag.jpg) | ![Roles panel](docs/images/roles-panel.jpg) |
 
-**Install:** move the contents of the four numbered folders.
-
-| Item | Destination |
-| --- | --- |
-| `OverheadTags` | `ReplicatedStorage` |
-| `OverheadTagServer` | `ServerScriptService` |
-| `OverheadTagClient` | `StarterPlayer > StarterPlayerScripts` |
-| `RolesPanel` | `StarterGui` |
-
-For the live mic indicator, set `VoiceChatService > UseAudioApi` to `Enabled` and turn on voice chat in Game Settings.
-
-**Customize:** `ReplicatedStorage > OverheadTags > TagConfig`
-
-| Setting | Purpose |
-| --- | --- |
-| `GroupId` | Your group ID for rank based roles (0 disables group checks) |
-| `Roles` | Names, colors, icons, and who gets each role (`UserIds` or group `MinRank`) |
-| `PanelAccess` | Which roles can open the panel and what they can give |
-| `CustomTags` | Who can create tags, how many, and the available colors |
-| `OpenKey` | Key that opens the Roles panel |
-
-Icons must be **Image** asset IDs, not Decal IDs.
-
 ## Top Donators
 
-A physical leaderboard board showing the top donors across every server, a donate window opened from a proximity prompt, and world effects every player can see. Bigger donations trigger bigger effects, from a parachute drop up to a starfall.
+Global top donor board, a donate window and world effects that grow with the donation, from a parachute drop to a starfall.
+
+**Install:** drag `TopDonatorsBoard` into `Workspace`. It installs itself when the game starts.
 
 | | |
 | --- | --- |
 | ![Top Donators](docs/images/top-donators.jpg) | ![Donate window](docs/images/donate-window.jpg) |
-
-**Install:** drag the `TopDonatorsBoard` model into `Workspace` and place it where you want. Keep it as one model. An installer script moves the kit's scripts into the right services when the game starts.
-
-**Taking real Robux:**
-
-1. In the Creator Dashboard, create one Developer Product per amount: 5, 10, 15, 50, 100, 500, 1000 and 10000 Robux (price equals the amount).
-2. Open `Config` on the model and paste each product ID next to its amount.
-
-```lua
-{ Robux = 500, Rank = "S", ProductId = 1234567890 },
-```
-
-Tiers left at `ProductId = 0` are free test donations in Studio only.
-
-**Already have a `ProcessReceipt` handler?** In `ServerScriptService > DonationBoardServer`, set `USE_OWN_PROCESS_RECEIPT = true` and add this at the top of your handler:
-
-```lua
-local result = game.ServerStorage.DonationReceipt:Invoke(receipt)
-if result then
-	return result
-end
-```
 
 ## UI Pack
 
