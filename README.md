@@ -52,94 +52,53 @@ Settings live in each kit's config module or attributes. Kits that save data nee
 
 ## Main Menu
 
-Animated title screen. The camera frames a small scene where your avatar looks around and turns into props. **PLAY** hands the camera back and puts the player at your SpawnLocation.
+Animated title screen with a live 3D scene where your avatar turns into props. Play, Settings and Credits included.
 
 **Install:** drag `MainMenu` into `StarterGui`.
 
-**Customize:**
-
-| What | Where |
-| --- | --- |
-| Logo | `MainMenu > Title > Image` |
-| Buttons | `MainMenu > Frame > PlayButton / SettingsButton / CreditsButton` |
-| Props the avatar turns into | `MainMenu > MenuScene > MenuProps` |
-| Sounds | `MainMenu > Frame` (hover, hold and release sounds) |
-| Scene position in your map | Move `MenuScene > CameraPoint` and `MenuStand` into `Workspace` and place them |
-| Credits window | `MainMenu > CreditsPanel > MenuCredit` (shows `YOUR NAME` by default) |
+![Main Menu](docs/images/main-menu.jpg)
 
 ## HUD Kit
 
-A complete HUD with left menu buttons, right side offers, cash counter, settings and pop-up windows. It handles saving, group, daily and time rewards, codes, a lucky wheel, a Robux shop and gifting.
+Complete game HUD: shop, daily and time rewards, codes, lucky wheel, Robux offers, gifting and settings.
 
-![HUD Kit](docs/images/hud-kit.jpg)
+**Install:** drag `MainHUD` into `StarterGui`.
 
-![HUD Kit shop](docs/images/hud-shop.jpg)
-
-**Install:** drag `MainHUD` into `StarterGui`. On server start, the kit moves its shared modules into `ReplicatedStorage` and its server script into `ServerScriptService` by itself.
-
-**Customize:** `MainHUD > ServerSetup > Shared > HUDConfig`
-
-| Setting | Purpose |
+| | |
 | --- | --- |
-| `GroupId`, `GroupReward` | Group join reward (0 = demo mode, no membership check) |
-| `FreeSpinEvery` | Seconds between free wheel spins |
-| `Wheel` | Wheel segments, rewards and weights |
-| `Daily`, `Time` | Daily streak and playtime rewards |
-| `Products` | Developer products and game passes, with an optional `GiftId` per item |
+| ![HUD Kit](docs/images/hud-kit.jpg) | ![HUD Kit shop](docs/images/hud-shop.jpg) |
 
 ## Shop and Index Buttons
 
-Large animated buttons with an inner stroke animation, hover effects, falling icons in the background and particles on click. Includes text and icon-only variants.
-
-![Shop and Index Buttons](docs/images/shop-index-buttons.jpg)
+Large animated buttons with an inner stroke, falling icons and click particles.
 
 **Install:** drag `Ui Buttons` into `StarterGui`.
 
+![Shop and Index Buttons](docs/images/shop-index-buttons.jpg)
+
 ## Square Shine Buttons
 
-Compact square Shop and Index buttons with a narrow shine that sweeps across on hover.
-
-![Square Shine Buttons](docs/images/square-shine-buttons.jpg)
+Compact square buttons with a shine that sweeps across on hover.
 
 **Install:** drag `Shop Rebirth UI` into `StarterGui`.
 
+![Square Shine Buttons](docs/images/square-shine-buttons.jpg)
+
 ## Roll and Reward Reveal
 
-A Roll button that opens a horizontal spinner. Cards scroll past the marker, slow down and land on a reward picked by weight, with a blur and glow pulse.
-
-![Roll and Reward Reveal](docs/images/roll-reveal.jpg)
+A Roll button and a horizontal spinner that slows down and lands on a reward picked by weight.
 
 **Install:** drag `Roll` into `StarterGui`.
 
-**Customize:** `Roll > RollSpinner > RewardConfig`. Each reward has an `Id`, `Name`, `Weight` (higher means more common), an `Icon` and a card `Style` with its colors.
+![Roll and Reward Reveal](docs/images/roll-reveal.jpg)
 
 ## Skill Tree
 
-A honeycomb skill tree with four paths (Steal, Economy, Defense, Hatching) around a central hub. Drag to move, scroll or pinch to zoom, hover for details, click to upgrade. Skills cost a leaderstats currency and are saved.
+Honeycomb skill tree with four paths, zoom and drag, upgrade costs and saving.
+
+**Install:** drag `1 - StarterGui` into `StarterGui` and **Ungroup** it. Press `K` in game.
 
 ![Skill Tree](docs/images/skill-tree.jpg)
-
-**Install:** drag `1 - StarterGui` into `StarterGui`, then right-click it and choose **Ungroup**. You should end up with `StarterGui > SkillTree`. Press `K` in game.
-
-**Settings:** select `StarterGui > SkillTree` and edit its Attributes.
-
-| Attribute | Purpose |
-| --- | --- |
-| `CurrencyName` | Name of your leaderstats value (Cash, Coins, Gems) |
-| `CreateCurrencyIfMissing` | Creates the leaderstats value if your game has none |
-| `Keybind` | Key that opens the tree (default `K`) |
-| `BlurSize`, `BackgroundDarkness` | Background look |
-| `MinZoom`, `MaxZoom` | Zoom limits |
-| `StudioTestCash` | Free cash in Studio only, set to 0 to disable |
-
-Skills, prices and layout are in `SkillTree > SkillConfig`. The cost of the next level is `(Base * Level) ^ Exp`.
-
-**Using skills in your game:** every skill sets a player attribute named `Skill_<Key>` with its total bonus.
-
-```lua
-local incomeBonus = player:GetAttribute("Skill_EggIncome") or 0 -- 10 means +10%
-local extraSlots = player:GetAttribute("Skill_ExtraSlots") or 0
-```
 
 ## Admin Panel
 
