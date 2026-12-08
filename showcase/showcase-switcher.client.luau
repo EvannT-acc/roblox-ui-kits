@@ -33,7 +33,7 @@ local MODES = {
 	roll = { title = "ROLL AND REWARD REVEAL", guis = { "Roll" }, place = "stage", hint = "Press ROLL at the bottom of the screen" },
 	skill = { title = "SKILL TREE", guis = { "SkillTree" }, place = "stage", hint = "Press K or the tree button to open it" },
 	admin = { title = "ADMIN PANEL", guis = { "AdminPanel" }, place = "stage", hint = "Press F2 or click the crown on the right" },
-	nametag = { title = "NAMETAGS", guis = { "RolesPanel" }, place = "stage", hint = "Look at the tag above your head" },
+	nametag = { title = "NAMETAGS", guis = { "RolesPanel" }, place = "stage", tags = true, hint = "Look at the tag above your head" },
 	shine = { title = "SQUARE SHINE BUTTONS", guis = { "Shop Rebirth UI" }, place = "stage", hint = "Hover the buttons" },
 	-- the board is 3D, so this mode walks you up to it
 	donators = {
@@ -80,7 +80,7 @@ local MODES = {
 		place = at(Vector3.new(4118, 3, -18), Vector3.new(4150, 3, -18)),
 		hint = "Try the menus and look at the boards",
 	},
-	everything = { title = "EVERYTHING", guis = "all", hint = "Every kit at once" },
+	everything = { title = "EVERYTHING", guis = "all", tags = true, hint = "Every kit at once" },
 }
 
 local KEYS = {
@@ -140,6 +140,14 @@ local playerListShown = false
 
 local current = MODES.hub
 
+-- overhead tags are a kit too: they only show in the Nametags mode
+local tagFolder
+local function updateTags()
+	if tagFolder then
+		tagFolder.Parent = current.tags and playerGui or nil
+	end
+end
+
 local function apply()
 	local visible = {}
 	if current.guis == "all" then
@@ -164,6 +172,7 @@ local function apply()
 			effect.Enabled = wanted
 		end
 	end
+	updateTags()
 end
 -- other scripts (a graphics setting, for example) may switch these effects back on: keep them in line
 local function watchEffect(effect)
@@ -371,13 +380,18 @@ local function watchSticky(gui)
 end
 
 playerGui.ChildAdded:Connect(function(child)
-	if child:IsA("ScreenGui") and KIT_GUIS[child.Name] then
+	if child.Name == "OverheadTags" and child:IsA("Folder") then
+		tagFolder = child
+		task.defer(updateTags)
+	elseif child:IsA("ScreenGui") and KIT_GUIS[child.Name] then
 		task.defer(apply)
 		watchSticky(child)
 	end
 end)
 for _, child in playerGui:GetChildren() do
-	if child:IsA("ScreenGui") then
+	if child.Name == "OverheadTags" and child:IsA("Folder") then
+		tagFolder = child
+	elseif child:IsA("ScreenGui") then
 		watchSticky(child)
 	end
 end
