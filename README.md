@@ -132,106 +132,36 @@ Global top donor board, a donate window and world effects that grow with the don
 
 ## UI Pack
 
-A complete simulator interface built at runtime: top navigation, side menus, gamepass offers, a store with packs and passes, an item index, inventory, lucky wheel, daily rewards, rebirth, teleport, settings and trading. It comes with world pads and stalls that open each screen, plus a cash leaderboard.
+Full simulator interface: HUD, store, index, inventory, lucky wheel, rebirth, trading, world pads and a cash leaderboard.
 
-![UI Pack](docs/images/ui-pack-hud.jpg)
+**Install:** insert the model and **Ungroup** it. Each folder is named after the service it goes in.
 
 | | |
 | --- | --- |
-| ![UI Pack store](docs/images/ui-pack-store.jpg) | ![UI Pack index](docs/images/ui-pack-index.jpg) |
-| ![UI Pack lucky wheel](docs/images/ui-pack-wheel.jpg) | |
-
-**Install:** insert the model and **Ungroup** it. Each of the five folders is named after where its contents go.
-
-| Item | Destination |
-| --- | --- |
-| `UIPack` | `ReplicatedStorage` |
-| `UIPackServer`, `LeaderboardService` | `ServerScriptService` |
-| `MainHUD`, `Roll` | `StarterGui` |
-| `UIPackClient` | `StarterPlayer > StarterPlayerScripts` |
-| `CashLeaderboard`, `UIPackWorld`, `Shops` | `Workspace` |
-
-Delete the empty folders and the README script, then press Play.
-
-**Customize:** everything lives in `ReplicatedStorage > UIPack > Config`.
-
-| Setting | Purpose |
-| --- | --- |
-| `BonusCash` | One-time gift to every new player. Set it to 0 for a live game |
-| `Products`, `Passes` | Developer Product and Game Pass IDs. ID 0 is free in Studio and shows "Not set up yet" in a live game |
-| Items, eggs, wheel, daily rewards, codes, swords, teleport areas | All defined in the same file |
-
-Each pad in `UIPackWorld > Pads` opens the screen named in its `Opens` attribute. Keep the stalls near their pads, since each floating icon sits over the closest stall.
+| ![UI Pack](docs/images/ui-pack-hud.jpg) | ![UI Pack store](docs/images/ui-pack-store.jpg) |
+| ![UI Pack index](docs/images/ui-pack-index.jpg) | ![UI Pack lucky wheel](docs/images/ui-pack-wheel.jpg) |
 
 ## Limited Store
 
-A seasonal limited store. A portal opens, three limited cards pop in with live stock counters, and **BUY** flies the card to the center, charges up and flashes into a full card reveal with sparks, glow, screen shake and sounds. The store opens from a cart button on the left side of the screen.
+Seasonal store with three limited cards, live stock counters and a full card reveal.
+
+**Install:** drag `Limited Store Kit` into `Workspace`. Its installer moves every piece into place.
 
 | | |
 | --- | --- |
 | ![Limited Store](docs/images/limited-store.jpg) | ![Limited Store reveal](docs/images/limited-store-reveal.jpg) |
 
-**Install:** drag the `Limited Store Kit` model into `Workspace` and press Play. Its `Installer` script moves every piece into place. To install by hand instead, move the contents of the three numbered folders.
-
-| Item | Destination |
-| --- | --- |
-| `LimitedStore` (ScreenGui) | `StarterGui` |
-| `LimitedStore` (Folder) | `ReplicatedStorage` |
-| `LimitedStoreDemo` | `ServerScriptService` |
-
-**Customize:** `ReplicatedStorage > LimitedStore > Config`
-
-| Setting | Purpose |
-| --- | --- |
-| `Title`, `Heading`, `Subheading`, `RevealTitle` | Texts shown in the store and on the reveal |
-| `Items` | The three cards: name, price, starting stock, max stock, art image, colors |
-| `Sounds` | Every sound ID (an empty string means silent) |
-| `SoundStart` | Seconds skipped at the start of a sound |
-
-The included `LimitedStoreDemo` script makes purchases free and keeps stock in memory only. To sell for real, replace its `Buy` branch with `MarketplaceService:PromptProductPurchase` and a `ProcessReceipt` handler, and save the stock counts in a DataStore.
-
 ## Steal Egg Kit
 
-A full interface for an egg and pet game, with the world stalls that open it. The HUD shows money and speed, with Shop and Index buttons, Growing Eggs and Active Pets side panels and a Slow Mode toggle. Behind it are a Robux shop with a limited egg, passes and currency packs, a trail shop that sells speed trails for cash or Robux, a pet index by island, a Fuse Machine, a Sell Pets window, a FREE! gift chest and a MOST MONEY/s leaderboard. Owned trails, the free gift and the leaderboard are saved.
+Egg and pet game UI with its world stalls: Robux shop, trail shop, pet index, fuse machine, sell pets, free gift and a money leaderboard.
 
-![Steal Egg Kit](docs/images/steal-egg-world.jpg)
+**Install:** drag each of the five numbered folders into the service it names, then **Ungroup** it.
 
 | | |
 | --- | --- |
-| ![Steal Egg Kit shop](docs/images/steal-egg-shop.jpg) | ![Steal Egg Kit trail shop](docs/images/steal-egg-trails.jpg) |
-| ![Steal Egg Kit pet index](docs/images/steal-egg-index.jpg) | ![Steal Egg Kit fuse machine](docs/images/steal-egg-fuse.jpg) |
-| ![Steal Egg Kit sell pets](docs/images/steal-egg-sell.jpg) | |
-
-**Install:** the `Steal Egg Kit` model contains five numbered folders. Drag each one into the service it is named after, then **Ungroup** it.
-
-| Folder | Destination | Contents |
-| --- | --- | --- |
-| `1 - Ungroup in StarterGui` | `StarterGui` | `HUD`, `RobuxShop`, `TrailShop`, `GrowingEggs`, `ActivePets`, `PetFuse`, `Index Menu New`, `Sell Pets`, `FreeGift` |
-| `2 - Ungroup in StarterPlayerScripts` | `StarterPlayer > StarterPlayerScripts` | `GameUIController`, `TrailShopClient`, `MoneyBoardClient` |
-| `3 - Ungroup in ServerScriptService` | `ServerScriptService` | `TrailServer`, `FreeGiftServer`, `MoneyLeaderboard` |
-| `4 - Ungroup in ReplicatedStorage` | `ReplicatedStorage` | `TrailSystem` |
-| `5 - Ungroup in Workspace` | `Workspace` | `StealEggWorld` (stalls, pads, Fuse Machine, gift chest, leaderboard) |
-
-Delete what is left of the model (its README script), then press Play. Move `StealEggWorld` anywhere in your map.
-
-**How the world opens the menus:**
-
-- Any part with the attribute `OpenMenu` set to `Trail`, `Sell` or `FreeGift` opens that menu while a player stands on it.
-- Any `ProximityPrompt` with `OpenMenu = "Fuse"` opens the Fuse Machine.
-- The leaderboard fills every `SurfaceGui` named `MoneyBoardGui` in `Workspace`.
-- Other scripts can call `PlayerGui.HUD.OpenMenu:Fire("Shop")` and `PlayerGui.HUD.CloseOpenMenu:Fire()`.
-
-**Customize:**
-
-| What | Where |
-| --- | --- |
-| Robux shop products and passes | `PRODUCTS` at the top of `GameUIController` |
-| Trails: names, cash prices, speed, Robux prices, product IDs | `ReplicatedStorage > TrailSystem > TrailConfig` |
-| Test money when the game has no Money stat | `START_MONEY_FOR_TESTING` in `TrailConfig` (set it to 0 for a live game) |
-| Group check for the free gift | `GROUP_ID` in `FreeGiftServer` (0 = no group check) |
-| Leaderboard stat and refresh rate | `STAT_NAMES` and `REFRESH` in `MoneyLeaderboard` |
-
-The equipped trail sets the player attributes `TrailEquipped` and `TrailMultiplier`, so your own speed code can read them. Sell Pets shows sample pets until your game has a `ReplicatedStorage.EggPetConfig` module, and the Fuse Machine has a marked spot in `GameUIController` (`give the pet here`) to connect your pet system.
+| ![Steal Egg Kit](docs/images/steal-egg-world.jpg) | ![Steal Egg Kit shop](docs/images/steal-egg-shop.jpg) |
+| ![Steal Egg Kit trail shop](docs/images/steal-egg-trails.jpg) | ![Steal Egg Kit pet index](docs/images/steal-egg-index.jpg) |
+| ![Steal Egg Kit fuse machine](docs/images/steal-egg-fuse.jpg) | ![Steal Egg Kit sell pets](docs/images/steal-egg-sell.jpg) |
 
 ## Christmas UI Kit
 
