@@ -117,6 +117,18 @@ for _, n in MODES.stealegg.guis do
 	STICKY_GUIS[n] = true
 end
 
+-- kits that run entirely inside their ScreenGui: leaving them puts back a fresh copy,
+-- so a panel left open (and its blur) never carries over
+local FRESH_ON_LEAVE = {
+	MainHUD = true,
+	["Ui Buttons"] = true,
+	["Shop Rebirth UI"] = true,
+	Roll = true,
+	AdminPanel = true,
+	RolesPanel = true,
+	LimitedStore = true,
+}
+
 local KIT_GUIS = {}
 -- Lighting effects that belong to one kit (background blur, frost tint): only on in that kit's mode
 local EFFECT_MODE = {}
@@ -175,6 +187,7 @@ local function apply()
 	updateTags()
 end
 -- other scripts (a graphics setting, for example) may switch these effects back on: keep them in line
+-- the hub never shows a blur, even one a kit was still fading in when the player left
 local function watchEffect(effect)
 	if EFFECT_MODE[effect.Name] then
 		effect:GetPropertyChangedSignal("Enabled"):Connect(function()
@@ -182,12 +195,23 @@ local function watchEffect(effect)
 		end)
 		task.defer(apply)
 	end
+	if effect:IsA("BlurEffect") then
+		effect:GetPropertyChangedSignal("Size"):Connect(function()
+			if current == MODES.hub and effect.Size > 0 then
+				effect.Size = 0
+			end
+		end)
+	end
 end
 Lighting.ChildAdded:Connect(watchEffect)
 for _, child in Lighting:GetChildren() do
 	watchEffect(child)
 end
 local camera = workspace.CurrentCamera
+camera.ChildAdded:Connect(watchEffect)
+for _, child in camera:GetChildren() do
+	watchEffect(child)
+end
 
 -- navigation: a HUB button in the top bar and a short hint that fades out
 local navGui = Instance.new("ScreenGui")
@@ -333,8 +357,8 @@ local function openMainMenu()
 	end)
 end
 
--- leaving a kit closes what it left open: the title screen, the Steal Egg menu, the camera
-local function leaveKit(old)
+-- leaving a kit cancels whatever it was doing: open panels, blur, camera, the title screen
+local function leaveKit(old, new)
 	if old == MODES.mainmenu then
 		closeMainMenu()
 	end
@@ -342,6 +366,27 @@ local function leaveKit(old)
 	local closeMenu = stealEggHud and stealEggHud:FindFirstChild("CloseOpenMenu")
 	if closeMenu and old == MODES.stealegg then
 		closeMenu:Fire()
+	end
+	if type(old.guis) == "table" then
+		for _, n in old.guis do
+			local template = StarterGui:FindFirstChild(n)
+			local copy = playerGui:FindFirstChild(n)
+			if FRESH_ON_LEAVE[n] and template and copy then
+				copy:Destroy()
+				local fresh = template:Clone()
+				fresh.Enabled = false
+				fresh.Parent = playerGui
+			end
+		end
+	end
+	if new == MODES.hub then
+		for _, holder in { Lighting, camera } do
+			for _, effect in holder:GetChildren() do
+				if effect:IsA("BlurEffect") then
+					effect.Size = 0
+				end
+			end
+		end
 	end
 	if old ~= MODES.sakura then
 		releasePlayer()
@@ -352,7 +397,7 @@ function setMode(mode, travel)
 	local old = current
 	current = mode
 	if old ~= mode then
-		leaveKit(old)
+		leaveKit(old, mode)
 	end
 	apply()
 	hubButton.Visible = mode ~= MODES.hub
