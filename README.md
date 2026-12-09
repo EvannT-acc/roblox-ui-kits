@@ -165,7 +165,9 @@ Egg and pet game UI with its world stalls: Robux shop, trail shop, pet index, fu
 
 ## Christmas UI Kit
 
-A Christmas HUD with six animated buttons (Home, Shop, Inventory, Sale, Advent, Search), coin and gem counters, boost icons and falling snow. Playtime rewards fill a bar with three gift chests, the shelf shop sells fifteen items with sale badges, the Sale window opens gift packs with a reveal, and the advent calendar gives twelve daily gifts from 1 December. The Search button leads the player to presents hidden around the map.
+Frosty HUD with playtime chests, a shelf shop, a backpack, Christmas sale packs, an advent calendar and hidden presents to search for.
+
+**Install:** drag each of the five numbered models into the service it names, then **Ungroup** it.
 
 ![Christmas UI Kit](docs/images/christmas-hud.jpg)
 
@@ -173,34 +175,11 @@ A Christmas HUD with six animated buttons (Home, Shop, Inventory, Sale, Advent, 
 | --- | --- |
 | ![Christmas shop](docs/images/christmas-shop.jpg) | ![Advent calendar](docs/images/christmas-advent.jpg) |
 
-**Install:** the `Christmas UI Kit` model contains five numbered models. Drag each one into the service it is named after, then **Ungroup** it.
-
-| Model | Destination | Contents |
-| --- | --- | --- |
-| `1 - Ungroup in ReplicatedStorage` | `ReplicatedStorage` | `FrostbiteKit` |
-| `2 - Ungroup in ServerScriptService` | `ServerScriptService` | `FrostbiteServer`, `ShelfShopServer` |
-| `3 - Ungroup in StarterGui` | `StarterGui` | `ShelfShop`, `HudLayout`, `Backpack`, `Advent` |
-| `4 - Ungroup in StarterPlayerScripts` | `StarterPlayer > StarterPlayerScripts` | `FrostbiteClient` |
-| `5 - Ungroup in ServerStorage` | `ServerStorage` | `HolidayBits` (the hidden presents) |
-
-Keep the names as they are, then press Play.
-
-**Customize:**
-
-| What | Where |
-| --- | --- |
-| Buttons, prices, rewards, sounds, dates and font | `ReplicatedStorage > FrostbiteKit > Config` |
-| HUD layout | `StarterGui > HudLayout` (move and resize it in Studio, the real HUD copies it) |
-| Shop items | Attributes `ItemName`, `Price` and `Sale` on each card in `StarterGui > ShelfShop` |
-| Robux packs | `ProductId` in `Config.Offers` (0 = free demo in Studio only) |
-| Hidden presents area | `Search.Center`, `MinRadius` and `MaxRadius` in the HUD settings of `Config` |
-| Advent start day | `Config.Calendar.Start` (`TestDay` sets the day shown in Studio) |
-
-Coins and gems are leaderstats and are not saved, so plug in your own DataStore. Advent days are saved.
-
 ## Sakura Clash
 
-An anime battle game interface. The lobby shows three heroes in a sakura temple scene, with the season banner, map and mode pickers and a ranked card. Twelve menus open from the lobby: units, summon banners with pity, season pass, shop with daily deals and gem packs, quests and achievements, inventory, loadout, emotes, friends, mail and settings. Player data is saved.
+Anime lobby with a 3D hero scene and twelve menus: units, summon, season pass, shop, quests, inventory, loadout, emotes, friends, mail and settings.
+
+**Install:** move the contents of the four numbered folders into the services they name.
 
 ![Sakura Clash lobby](docs/images/sakura-lobby.jpg)
 
@@ -208,43 +187,15 @@ An anime battle game interface. The lobby shows three heroes in a sakura temple 
 | --- | --- |
 | ![Sakura Clash summon](docs/images/sakura-summon.jpg) | ![Sakura Clash units](docs/images/sakura-units.jpg) |
 
-**Install:** move the contents of the four numbered folders into the services they name.
-
-| Folder | Destination | Contents |
-| --- | --- | --- |
-| `1 - Put everything in StarterGui` | `StarterGui` | The twelve menus, from `HomeScreen` to `UnitsUI` |
-| `2 - Put everything in ReplicatedStorage` | `ReplicatedStorage` | The data modules (`InventoryData`, `ShopData`, `SummonData`, `UnitData` and more) and `LoadoutHero` |
-| `3 - Put everything in ServerScriptService` | `ServerScriptService` | Saving, purchases, claims, summons and gifts |
-| `4 - Put everything in Workspace` | `Workspace` | `HomeLobby`, the lobby scene and its camera spot |
-
-Do not rename anything: the scripts find each other by name.
-
-**Customize:** every list lives in a data module in `ReplicatedStorage`: `InventoryData`, `LoadoutData`, `EmoteData`, `MailData`, `ShopData`, `QuestData`, `SummonData` and `UnitData`. Gem packs use the `productId` fields in `ShopData` and are free test purchases in Studio until you set them.
-
-The lobby shows when the game starts. Untick `HomeScreen.Enabled` to hide it and give the camera back, and tick it again to show the lobby.
-
 ## Street Sumo
 
-A full game interface in a Japanese street poster style, with gaffer tape, torn paper, stickers and fire paint. The HUD has Shop, Index and Rebirth buttons, a Slow Mode toggle, Trade, Daily, Codes and Titles tabs, Pack, Units and Inventory cards, a custom hotbar and a night timer. Nine menus and two side drawers sit behind it, and a torii gate with a TOP DONATOR statue and two roll-up banners shows the top donors across every server. Profiles and donations are saved.
+Street poster style game UI: HUD, nine menus, two side drawers, a custom hotbar and live donation boards with a top donor statue.
+
+**Install:** move the items inside each numbered folder into the service with the same name. Folder 6 holds optional demo tools.
 
 | | |
 | --- | --- |
 | ![Street Sumo](docs/images/street-sumo-hud.jpg) | ![Street Sumo rebirth](docs/images/street-sumo-rebirth.jpg) |
-
-**Install:** drag the items inside each numbered folder into the service with the same name. Drag the items, not the folders.
-
-| Folder | Destination | Contents |
-| --- | --- | --- |
-| `1 StarterGui` | `StarterGui` | `StreetSumoHUD`, `StreetSumoMenus` |
-| `2 ReplicatedStorage` | `ReplicatedStorage` | `StreetSumoConfig` |
-| `3 ServerScriptService` | `ServerScriptService` | `StreetSumoServer` |
-| `4 StarterPlayerScripts` | `StarterPlayer > StarterPlayerScripts` | `SumoBoardsController` |
-| `5 Workspace (donation boards)` | `Workspace` | `DonationBoards` |
-| `6 StarterPack (demo tools)` | `StarterPack` | `Bat`, `Trap` (optional) |
-
-**Customize:** everything lives in `ReplicatedStorage > StreetSumoConfig`: daily rewards, units and rarities, rebirth costs, codes, titles, shop items, pack timers and slot prices. Put your product and pass IDs on each shop item and on each tier in `Donation.Tiers`. `StartProfile` sets what a new player starts with (the demo values are high on purpose).
-
-Other scripts can open a menu with `PlayerGui.StreetSumoMenus.Open:Fire("Shop", "Passes")`, and every HUD button fires the `StreetSumoHUD.Action` event with its name.
 
 ## Repository Structure
 
