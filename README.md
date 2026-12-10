@@ -197,6 +197,10 @@ Street poster style game UI: HUD, nine menus, two side drawers, a custom hotbar 
 | --- | --- |
 | ![Street Sumo](docs/images/street-sumo-hud.jpg) | ![Street Sumo rebirth](docs/images/street-sumo-rebirth.jpg) |
 
+## Monetization
+
+Every product and pass ID ships as `0`. With a `0` ID, purchases are free test purchases in Studio and the button reports that the item is not set up in a live game. Replace each `0` with your own ID from the Creator Dashboard before publishing.
+
 ## Repository Structure
 
 | Path | Contents |
@@ -207,10 +211,6 @@ Street poster style game UI: HUD, nine menus, two side drawers, a custom hotbar 
 | `docs/images/` | Screenshots used in this README |
 | `.github/` | Issue templates, contributing guide, code of conduct, security and accessibility notes |
 | `LICENSE` | MIT License |
-
-## Monetization Notes
-
-Every kit that sells something uses `0` as a placeholder ID. With a `0` ID, purchases are granted for free in Studio so you can test the flow, and the button reports that the item is not set up in a live game. Replace each `0` with your own Developer Product or Game Pass ID from the Creator Dashboard before publishing. The Limited Store is the exception: its demo purchases are always free until you wire it to `MarketplaceService` as described in its section. In the Steal Egg Kit, a Robux button with a `0` ID does nothing until you set its ID, while trails can always be bought with in-game cash.
 
 ## Community
 
