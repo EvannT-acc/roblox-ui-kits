@@ -12,7 +12,6 @@ Drop a model into Studio, press Play, and every kit works out of the box.
 [![Release](https://img.shields.io/github/v/release/EvannT-acc/roblox-ui-kits)](https://github.com/EvannT-acc/roblox-ui-kits/releases)
 [![Discussions](https://img.shields.io/github/discussions/EvannT-acc/roblox-ui-kits)](https://github.com/EvannT-acc/roblox-ui-kits/discussions)
 [![Last commit](https://img.shields.io/github/last-commit/EvannT-acc/roblox-ui-kits)](https://github.com/EvannT-acc/roblox-ui-kits/commits/main)
-[![Repo size](https://img.shields.io/github/repo-size/EvannT-acc/roblox-ui-kits)](https://github.com/EvannT-acc/roblox-ui-kits)
 [![Stars](https://img.shields.io/github/stars/EvannT-acc/roblox-ui-kits?style=flat)](https://github.com/EvannT-acc/roblox-ui-kits/stargazers)
 
 ![Showcase hub](docs/images/showcase-hub.jpg)
@@ -228,15 +227,15 @@ To be notified when a new kit is released, click **Watch > Custom > Releases** a
 
 Everyone taking part is expected to follow the [Code of Conduct](.github/CODE_OF_CONDUCT.md).
 
-## Usage
+## License
 
-Every kit is free to use in any game, including commercial projects. Change, extend or restyle anything you like.
-
-The code and assets in this repository are released under the [MIT License](LICENSE). The third-party assets listed below keep their own licenses and terms.
+Released under the [MIT License](LICENSE). Use the kits in any game, including commercial projects, and change anything you like.
 
 ## Third-Party Assets
+
+These assets keep their own terms:
 
 - UI Pack icons by **@gvesster** (Free Icon Pack and Eggs Icon Pack)
 - Admin commands powered by the **HD Admin** engine. See `Workspace > HD Admin > LICENSE` inside the Admin Panel kit
 - Limited Store sounds are free public Roblox and ProSoundEffects sounds from the Creator Store
-- Steal Egg Kit 3D shop models (stalls, Fuse Machine, gift chest, pad rings, leaderboard stand) use free public assets from the Creator Store
+- Steal Egg Kit 3D shop models use free public assets from the Creator Store
