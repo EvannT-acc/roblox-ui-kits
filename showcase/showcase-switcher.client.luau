@@ -152,6 +152,33 @@ local playerListShown = false
 
 local current = MODES.hub
 
+-- glowing particles show through the haze from far away: a kit area only runs its own while you are there
+local AREAS = { sumo = "DonationBoards", stealegg = "StealEggWorld", donators = "TopDonatorsBoard" }
+local areaEmitters = {}
+for id, name in AREAS do
+	local area = workspace:FindFirstChild(name)
+	local list = {}
+	for _, d in area and area:GetDescendants() or {} do
+		if d:IsA("ParticleEmitter") and d.Enabled then
+			table.insert(list, d)
+		end
+	end
+	areaEmitters[MODES[id]] = list
+end
+local function updateAreas()
+	for mode, list in areaEmitters do
+		local on = current == mode or current.guis == "all"
+		for _, emitter in list do
+			if emitter.Enabled ~= on then
+				emitter.Enabled = on
+				if not on then
+					emitter:Clear()
+				end
+			end
+		end
+	end
+end
+
 -- overhead tags are a kit too: they only show in the Nametags mode
 local tagFolder
 local function updateTags()
@@ -185,6 +212,7 @@ local function apply()
 		end
 	end
 	updateTags()
+	updateAreas()
 end
 -- other scripts (a graphics setting, for example) may switch these effects back on: keep them in line
 -- the hub never shows a blur, even one a kit was still fading in when the player left
