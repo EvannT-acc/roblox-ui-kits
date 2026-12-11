@@ -1,9 +1,7 @@
 -- Showcase switcher: shows one UI kit at a time.
--- Players start in the hub, press E at a glass booth to open a kit, and press the HUB button (top left) to come back.
--- Every kit area sits far from the others, so each one is seen on its own.
--- Keyboard shortcuts in Studio only, handy for screenshots (live players keep their keys for the kits):
--- 1 HUD | 2 Shop/Index | 3 Roll | 4 Skill Tree | 5 Admin | 6 Roles/Nametags | 7 Square Shine | 8 Top Donators | 9 UI Pack
--- M Limited Store | P Steal Egg | C Christmas | J Sakura Clash | U Street Sumo | 0 everything | L player list
+-- Players start in the hub, press E at a glass booth to open a kit, and press the HUB button (top left)
+-- to come back to the spot they left from. Every kit area sits far from the others, so each one is seen on its own.
+-- In Studio only, L shows or hides the player list (it is hidden for clean screenshots).
 local Players = game:GetService("Players")
 local StarterGui = game:GetService("StarterGui")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -26,8 +24,9 @@ end
 -- place = nil keeps the player where they are, "stage" uses the stage for screen-only kits
 local MODES = {
 	hub = { title = "HUB", guis = {}, place = "hub", hint = "Press E at a glass booth to try a kit" },
-	-- the title screen has its own camera, so the player stays where they are
-	mainmenu = { title = "MAIN MENU", guis = {}, hint = "Press PLAY to close it" },
+	-- the title screen has its own camera, so the player stays where they are;
+	-- PLAY closes it, E at the booth opens it again, HUB goes back
+	mainmenu = { title = "MAIN MENU", guis = {}, hint = "Try PLAY, SETTINGS and CREDITS, then press HUB to go back" },
 	hud = { title = "HUD KIT", guis = { "MainHUD" }, place = "stage", hint = "Click the buttons on the left and right" },
 	buttons = { title = "SHOP AND INDEX BUTTONS", guis = { "Ui Buttons" }, place = "stage", hint = "Hover and click the buttons" },
 	roll = { title = "ROLL AND REWARD REVEAL", guis = { "Roll" }, place = "stage", hint = "Press ROLL at the bottom of the screen" },
@@ -80,36 +79,12 @@ local MODES = {
 		place = at(Vector3.new(4118, 3, -18), Vector3.new(4150, 3, -18)),
 		hint = "Try the menus and look at the boards",
 	},
-	everything = { title = "EVERYTHING", guis = "all", tags = true, hint = "Every kit at once" },
 }
 
-local KEYS = {
-	[Enum.KeyCode.One] = "hud",
-	[Enum.KeyCode.Two] = "buttons",
-	[Enum.KeyCode.Three] = "roll",
-	[Enum.KeyCode.Four] = "skill",
-	[Enum.KeyCode.Five] = "admin",
-	[Enum.KeyCode.Six] = "nametag",
-	[Enum.KeyCode.Seven] = "shine",
-	[Enum.KeyCode.Eight] = "donators",
-	[Enum.KeyCode.Nine] = "uipack",
-	[Enum.KeyCode.M] = "limited",
-	[Enum.KeyCode.P] = "stealegg",
-	[Enum.KeyCode.C] = "christmas",
-	[Enum.KeyCode.J] = "sakura",
-	[Enum.KeyCode.U] = "sumo",
-	[Enum.KeyCode.Zero] = "everything",
-}
-
--- left out of "everything": the Sakura lobby would take the camera away from the other kits
-local NOT_IN_ALL = { HomeScreen = true }
-
--- the kits' own open keys jump straight to their kit, so K / F2 / H always show something
-local OPEN_KEYS = {
-	[Enum.KeyCode.K] = "skill",
-	[Enum.KeyCode.F2] = "admin",
-	[Enum.KeyCode.H] = "nametag",
-}
+-- a little faster than Roblox's default 16, so walking between booths takes less time.
+-- Only the plain default is raised: speeds a kit sets itself (trails, mounts, slow mode) are kept.
+local DEFAULT_WALK_SPEED = 16
+local HUB_WALK_SPEED = 22
 
 -- kits whose own scripts switch their ScreenGuis on at start: keep them in line with the current mode
 local STICKY_GUIS = {}
@@ -133,10 +108,8 @@ local KIT_GUIS = {}
 -- Lighting effects that belong to one kit (background blur, frost tint): only on in that kit's mode
 local EFFECT_MODE = {}
 for _, mode in MODES do
-	if type(mode.guis) == "table" then
-		for _, n in mode.guis do
-			KIT_GUIS[n] = true
-		end
+	for _, n in mode.guis do
+		KIT_GUIS[n] = true
 	end
 	for _, n in mode.effects or {} do
 		EFFECT_MODE[n] = mode
@@ -167,7 +140,7 @@ for id, name in AREAS do
 end
 local function updateAreas()
 	for mode, list in areaEmitters do
-		local on = current == mode or current.guis == "all"
+		local on = current == mode
 		for _, emitter in list do
 			if emitter.Enabled ~= on then
 				emitter.Enabled = on
@@ -189,14 +162,8 @@ end
 
 local function apply()
 	local visible = {}
-	if current.guis == "all" then
-		for n in KIT_GUIS do
-			visible[n] = not NOT_IN_ALL[n]
-		end
-	else
-		for _, n in current.guis do
-			visible[n] = true
-		end
+	for _, n in current.guis do
+		visible[n] = true
 	end
 	for _, gui in playerGui:GetChildren() do
 		if gui:IsA("ScreenGui") and KIT_GUIS[gui.Name] then
@@ -340,7 +307,11 @@ local function releasePlayer()
 	local module = player:FindFirstChild("PlayerScripts") and player.PlayerScripts:FindFirstChild("PlayerModule")
 	if module then
 		pcall(function()
-			require(module):GetControls():Enable()
+			-- bind the movement keys again from this script: if a kit's script turned the controls back on
+			-- and is then destroyed (the title screen's PLAY), its key bindings die with it and WASD stops working
+			local controls = require(module):GetControls()
+			controls:Disable()
+			controls:Enable()
 		end)
 	end
 end
@@ -375,11 +346,13 @@ local function openMainMenu()
 	end
 	local menu = template:Clone()
 	menu.Parent = playerGui
-	-- PLAY (or any other way the menu closes) brings the player back to the hub
+	-- PLAY closes the menu but keeps the player at the booth: only the HUB button goes back to the hub
 	menuClosed = menu:GetPropertyChangedSignal("Enabled"):Connect(function()
 		if not menu.Enabled and current == MODES.mainmenu then
 			task.defer(function()
-				setMode(MODES.hub, true)
+				closeMainMenu()
+				releasePlayer()
+				showHint("Press E at the booth to open the menu again, or HUB to go back", 5)
 			end)
 		end
 	end)
@@ -395,16 +368,14 @@ local function leaveKit(old, new)
 	if closeMenu and old == MODES.stealegg then
 		closeMenu:Fire()
 	end
-	if type(old.guis) == "table" then
-		for _, n in old.guis do
-			local template = StarterGui:FindFirstChild(n)
-			local copy = playerGui:FindFirstChild(n)
-			if FRESH_ON_LEAVE[n] and template and copy then
-				copy:Destroy()
-				local fresh = template:Clone()
-				fresh.Enabled = false
-				fresh.Parent = playerGui
-			end
+	for _, n in old.guis do
+		local template = StarterGui:FindFirstChild(n)
+		local copy = playerGui:FindFirstChild(n)
+		if FRESH_ON_LEAVE[n] and template and copy then
+			copy:Destroy()
+			local fresh = template:Clone()
+			fresh.Enabled = false
+			fresh.Parent = playerGui
 		end
 	end
 	if new == MODES.hub then
@@ -421,8 +392,14 @@ local function leaveKit(old, new)
 	end
 end
 
+-- where the player stood in the hub before opening a kit: the HUB button brings them back there
+local returnSpot
+
 function setMode(mode, travel)
 	local old = current
+	if old == MODES.hub and mode ~= MODES.hub and travel and player.Character then
+		returnSpot = { pivot = player.Character:GetPivot(), camera = camera.CFrame }
+	end
 	current = mode
 	if old ~= mode then
 		leaveKit(old, mode)
@@ -435,11 +412,17 @@ function setMode(mode, travel)
 	if mode == MODES.mainmenu then
 		openMainMenu()
 	end
-	if travel then
+	if travel and mode == MODES.hub and returnSpot and player.Character then
+		player.Character:PivotTo(returnSpot.pivot)
+		camera.CFrame = returnSpot.camera
+	elseif travel then
 		local cf = placeFor(mode)
 		if cf then
 			moveTo(cf)
 		end
+	end
+	if mode == MODES.hub then
+		returnSpot = nil
 	end
 	showHint(mode == MODES.hub and mode.hint or `{mode.title}  |  {mode.hint}`, 5)
 end
@@ -477,6 +460,13 @@ local function enterBooth(id)
 	end
 	lastUse = os.clock()
 	local mode = MODES[id]
+	-- after PLAY the player is still at the main menu booth: E opens the menu again
+	if mode == MODES.mainmenu and current == mode then
+		if not playerGui:FindFirstChild("MainMenu") then
+			openMainMenu()
+		end
+		return
+	end
 	if mode and mode ~= current then
 		setMode(mode, true)
 	end
@@ -495,30 +485,39 @@ hubButton.Activated:Connect(function()
 	setMode(MODES.hub, true)
 end)
 
+local function boostWalkSpeed(character)
+	local humanoid = character:WaitForChild("Humanoid", 10)
+	if not humanoid then
+		return
+	end
+	local function check()
+		if humanoid.WalkSpeed == DEFAULT_WALK_SPEED then
+			humanoid.WalkSpeed = HUB_WALK_SPEED
+		end
+	end
+	humanoid:GetPropertyChangedSignal("WalkSpeed"):Connect(check)
+	check()
+end
+
 -- players start in the hub, and respawning always lands there too, so the hub shows no kit
 setMode(MODES.hub, false)
-player.CharacterAdded:Connect(function()
+if player.Character then
+	task.spawn(boostWalkSpeed, player.Character)
+end
+player.CharacterAdded:Connect(function(character)
+	returnSpot = nil
 	if current ~= MODES.hub then
 		setMode(MODES.hub, false)
 	end
+	boostWalkSpeed(character)
 end)
 
 UserInputService.InputBegan:Connect(function(input, processed)
 	if processed or not IS_STUDIO then
 		return
 	end
-	local id = KEYS[input.KeyCode]
-	if id then
-		setMode(MODES[id], true)
-		return
-	end
 	if input.KeyCode == Enum.KeyCode.L then
 		playerListShown = not playerListShown
 		pcall(StarterGui.SetCoreGuiEnabled, StarterGui, Enum.CoreGuiType.PlayerList, playerListShown)
-		return
-	end
-	local openId = OPEN_KEYS[input.KeyCode]
-	if openId and current ~= MODES[openId] and current.guis ~= "all" then
-		setMode(MODES[openId], true)
 	end
 end)
