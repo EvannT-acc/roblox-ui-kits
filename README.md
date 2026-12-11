@@ -2,8 +2,8 @@
 
 # Roblox UI Kits
 
-A collection of ready-to-use Roblox interface kits.
-Drop a model into Studio, press Play, and every kit works out of the box.
+Free, ready-to-use interface kits for Roblox.
+Drop a model into Studio, press Play, and it works.
 
 [![Roblox Studio](https://img.shields.io/badge/Roblox%20Studio-ready-00A2FF?logo=robloxstudio&logoColor=white)](https://create.roblox.com/docs/studio)
 [![Luau](https://img.shields.io/badge/Luau-scripts-2C2D72?logo=lua&logoColor=white)](https://luau.org)
@@ -209,7 +209,6 @@ Every product and pass ID ships as `0`. With a `0` ID, purchases are free test p
 | `showcase/showcase-switcher.client.luau` | Booths, HUB button and kit switching used in the showcase |
 | `docs/images/` | Screenshots used in this README |
 | `.github/` | Issue templates, contributing guide, code of conduct, security and accessibility notes |
-| `LICENSE` | MIT License |
 
 ## Community
 
@@ -217,13 +216,10 @@ Every product and pass ID ships as `0`. With a `0` ID, purchases are free test p
 | --- | --- |
 | Ask a question or get help with a kit | [Discussions > Q&A](https://github.com/EvannT-acc/roblox-ui-kits/discussions/categories/q-a) |
 | Show a game that uses a kit | [Discussions > Show and tell](https://github.com/EvannT-acc/roblox-ui-kits/discussions/categories/show-and-tell) |
-| Share an idea | [Discussions > Ideas](https://github.com/EvannT-acc/roblox-ui-kits/discussions/categories/ideas) |
 | Report a bug or request a kit | [Open an issue](https://github.com/EvannT-acc/roblox-ui-kits/issues/new/choose) |
 | Improve a kit or the docs | [Contributing guide](.github/CONTRIBUTING.md) |
 | Report a security problem privately | [Security policy](.github/SECURITY.md) |
 | Check device and input support | [Accessibility notes](.github/ACCESSIBILITY.md) |
-
-To be notified when a new kit is released, click **Watch > Custom > Releases** at the top of this page. Every kit is also attached to each [release](https://github.com/EvannT-acc/roblox-ui-kits/releases) for a one-click download.
 
 Everyone taking part is expected to follow the [Code of Conduct](.github/CODE_OF_CONDUCT.md).
 
