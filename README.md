@@ -20,7 +20,7 @@ Drop a model into Studio, press Play, and it works.
 
 ## Live Showcase
 
-Every kit runs live in one Roblox place. Press **E** at a glass booth to open a kit, then press **HUB** at the top left to come back.
+Every kit runs live in one Roblox place: [play the showcase on Roblox](https://www.roblox.com/games/107922905544852/Devkit-Showcase). Press **E** at a glass booth to open a kit, then press **HUB** at the top left to come back.
 
 To try it in Studio, open [`showcase/showcase.rbxl`](showcase/showcase.rbxl) and press Play. You start in the hub.
 
@@ -226,11 +226,3 @@ Everyone taking part is expected to follow the [Code of Conduct](.github/CODE_OF
 ## License
 
 Released under the [MIT License](LICENSE). Use the kits in any game, including commercial projects, and change anything you like.
-
-## Third-Party Assets
-
-Apart from the items below, every image in the kits is hosted on the project's own Roblox account or ships with Roblox, and every 3D prop is built from Roblox parts. These items keep their own terms:
-
-- UI Pack icons by **@gvesster** (Free Icon Pack and Eggs Icon Pack)
-- Admin commands powered by the **HD Admin** engine. See `Workspace > HD Admin > LICENSE` inside the Admin Panel kit
-- Sound effects come from the Roblox audio library (Roblox, ProSoundEffects and APM)
