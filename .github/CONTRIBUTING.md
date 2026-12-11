@@ -26,7 +26,7 @@ The kits are Roblox model files (`.rbxm`), so changes are made in Roblox Studio.
 
 The showcase place opens every kit from a glass booth in the hub.
 
-1. Duplicate a booth in `Workspace > ShowcaseHub > Booths`, rename it and set its `Kit` attribute (on the model and on its `Portal` part) to a new mode name.
+1. Duplicate a booth in `Workspace > ShowcaseHub > Booths`, rename it, set its `Kit` attribute (on the model and on its `Portal` part) to a new mode name, and change the `ObjectText` of the `BoothPrompt` on the `Portal` part.
 2. Add that mode to `MODES` in `showcase/showcase-switcher.client.luau`, with the kit's ScreenGuis and where it takes the player (`"stage"` for screen-only kits).
 3. Copy the script into `StarterPlayer > StarterPlayerScripts > ShowcaseSwitcher` and test every booth in a playtest.
 

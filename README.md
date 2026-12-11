@@ -20,9 +20,9 @@ Drop a model into Studio, press Play, and it works.
 
 ## Live Showcase
 
-Every kit runs live in one Roblox place. Walk into a glass booth to open a kit, then press **HUB** at the top left to come back.
+Every kit runs live in one Roblox place. Press **E** at a glass booth to open a kit, then press **HUB** at the top left to come back.
 
-To try it in Studio, open [`showcase/showcase.rbxl`](showcase/showcase.rbxl), press Play, then **PLAY** on the main menu.
+To try it in Studio, open [`showcase/showcase.rbxl`](showcase/showcase.rbxl) and press Play. You start in the hub.
 
 | | |
 | --- | --- |
