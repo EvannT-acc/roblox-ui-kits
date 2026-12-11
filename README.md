@@ -229,9 +229,8 @@ Released under the [MIT License](LICENSE). Use the kits in any game, including c
 
 ## Third-Party Assets
 
-These assets keep their own terms:
+Apart from the items below, every image in the kits is hosted on the project's own Roblox account or ships with Roblox, and every 3D prop is built from Roblox parts. These items keep their own terms:
 
 - UI Pack icons by **@gvesster** (Free Icon Pack and Eggs Icon Pack)
 - Admin commands powered by the **HD Admin** engine. See `Workspace > HD Admin > LICENSE` inside the Admin Panel kit
-- Limited Store sounds are free public Roblox and ProSoundEffects sounds from the Creator Store
-- Steal Egg Kit 3D shop models use free public assets from the Creator Store
+- Sound effects come from the Roblox audio library (Roblox, ProSoundEffects and APM)
