@@ -2,8 +2,9 @@
 
 # Roblox UI Kits
 
-Free, ready-to-use interface kits for Roblox.
-Drop a model into Studio, press Play, and it works.
+Free, open-source UI kits for Roblox Studio: main menus, HUDs, shops, inventories,
+a skill tree, an admin panel, nametags, donation boards and complete game interfaces.
+Each kit is one `.rbxm` model with its own Luau scripts. Drop it into Studio, press Play, and it works.
 
 [![Roblox Studio](https://img.shields.io/badge/Roblox%20Studio-ready-00A2FF?logo=robloxstudio&logoColor=white)](https://create.roblox.com/docs/studio)
 [![Luau](https://img.shields.io/badge/Luau-scripts-2C2D72?logo=lua&logoColor=white)](https://luau.org)
@@ -15,6 +16,9 @@ Drop a model into Studio, press Play, and it works.
 [![Stars](https://img.shields.io/github/stars/EvannT-acc/roblox-ui-kits?style=flat)](https://github.com/EvannT-acc/roblox-ui-kits/stargazers)
 
 ![Showcase hub](docs/images/showcase-hub.jpg)
+
+If a kit saves you time, a star helps other Roblox developers find the project.
+To hear about new kits, choose **Watch > Custom > Releases**.
 
 </div>
 
@@ -209,6 +213,27 @@ Every product and pass ID ships as `0`. With a `0` ID, purchases are free test p
 | `showcase/showcase-switcher.client.luau` | Booths, HUB button and kit switching used in the showcase |
 | `docs/images/` | Screenshots used in this README |
 | `.github/` | Issue templates, contributing guide, code of conduct, security and accessibility notes |
+| `AGENTS.md` | Notes for AI coding assistants: file formats, kit structure and install facts |
+
+## FAQ
+
+**Are the kits free for commercial games?**
+Yes. The kits are released under the MIT License, so you can use them in any game, paid or free, and change anything.
+
+**Do I need Rojo, Wally or any coding to use a kit?**
+No. Each kit is a `.rbxm` model that you insert from Studio. Scripts are already inside. You only edit a config module or attributes to change text, prices and settings.
+
+**Is this a UI framework like Fusion or React-lua?**
+No. These are finished screens, not a library for writing UI in code. You can still use a kit next to any framework you already use for the rest of your game.
+
+**Do the kits work on mobile and console?**
+They scale with the screen and work with touch, mouse and keyboard. Gamepad buttons work, but moving between buttons with the D-pad inside menus is not supported yet. See the [accessibility notes](.github/ACCESSIBILITY.md).
+
+**Can I use only one kit, or several in the same game?**
+Both. No kit depends on another.
+
+**Which kit fits a simulator game?**
+Start with the [UI Pack](#ui-pack), which covers the HUD, store, index, inventory, rebirth and trading. For a pet or egg game, look at the [Steal Egg Kit](#steal-egg-kit). For an anime lobby, use [Sakura Clash](#sakura-clash).
 
 ## Community
 
@@ -220,6 +245,7 @@ Every product and pass ID ships as `0`. With a `0` ID, purchases are free test p
 | Improve a kit or the docs | [Contributing guide](.github/CONTRIBUTING.md) |
 | Report a security problem privately | [Security policy](.github/SECURITY.md) |
 | Check device and input support | [Accessibility notes](.github/ACCESSIBILITY.md) |
+| Follow new kits and support the project | Star the repository, or choose **Watch > Custom > Releases** |
 
 Everyone taking part is expected to follow the [Code of Conduct](.github/CODE_OF_CONDUCT.md).
 
